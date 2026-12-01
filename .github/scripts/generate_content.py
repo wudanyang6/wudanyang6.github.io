@@ -84,19 +84,36 @@ def extract_cover(body):
     return min(candidates)[1] if candidates else None
 
 
+LINK_MD = re.compile(r"\[([^\]]*)\]\([^)\s]*(?:\s+\"[^\"]*\")?\)")
+CJK = "　-鿿＀-￯"  # 中日韩标点/汉字 + 全角符号
+CJK_GAP = re.compile(f"(?<=[{CJK}]) (?=[{CJK}])")
+
+
 def excerpt(body, limit=200):
-    """正文纯文本摘要：先剥离图片语法，再做字符清理。
+    """正文纯文本摘要：剥离 markdown 语法与网址，保留词间空格。
 
     顺序不能反：先删字符会把 ![alt](url) 清成 !alturl 粘连，无法再剥离。
+    换行折成空格后，再去掉两个中文字符之间的空格（那是折行产生的）。
+
+    >>> excerpt("第一行\\n第二行 [链接](https://a.com) 见 https://b.com/x\\n"
+    ...         "```py\\ncode\\n```\\n- use **gh** `cli`\\n> [!NOTE]\\n> (备注)")
+    '第一行第二行链接见 use gh cli (备注)'
+    >>> excerpt("[[嵌套](https://a.com)](https://a.com)破产了")
+    '嵌套破产了'
     """
     text = IMG_MD.sub("", body or "")
     text = IMG_HTML.sub("", text)
-    text = "".join(
-        line.strip() for line in text.splitlines() if line.strip()
-    )
-    for ch in "#*`>[]( #)":
-        text = text.replace(ch, "")
-    return text[:limit] + ("…" if len(text) > limit else "")
+    text = re.sub(r"```.*?(```|$)", " ", text, flags=re.S)  # 代码块在摘要里只是噪音
+    n = 1
+    while n:  # 链接可能嵌套：[[文字](url)](url)
+        text, n = LINK_MD.subn(r"\1", text)
+    text = re.sub(r"</?[a-zA-Z][^>]*>", "", text)  # 其余 HTML 标签与 <url> 自动链接
+    text = re.sub(r"https?://[\x21-\x7e]+", "", text)  # 裸网址；字符集只到 ASCII，不吞紧随的中文
+    text = re.sub(r"\[![A-Za-z]+\]", "", text)  # GitHub 提示块标记 [!NOTE]
+    text = re.sub(r"^[ \t>#]*(?:[-*+][ \t]+)?", "", text, flags=re.M)  # 行首引用/标题/列表标记
+    text = re.sub(r"[*`]", "", text)
+    text = CJK_GAP.sub("", " ".join(text.split()))
+    return text[:limit].rstrip() + ("…" if len(text) > limit else "")
 
 
 def strip_leading_title(body):
@@ -132,7 +149,8 @@ def write_content(issues):
         cover = extract_cover(i["body"])
         if cover:
             front["cover"] = cover
-        front["summary"] = excerpt(i["body"])
+        # 摘要同样去掉开头的一级标题：它通常就是 issue 标题，卡片上会重复
+        front["summary"] = excerpt(strip_leading_title(i["body"]))
         meta = yaml.safe_dump(front, allow_unicode=True, sort_keys=False)
         (posts / f"{i['number']}.md").write_text(
             f"---\n{meta}---\n\n{lazy_html_imgs(strip_leading_title(i['body']))}\n", encoding="utf-8"

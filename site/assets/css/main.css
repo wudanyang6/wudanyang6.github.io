@@ -44,7 +44,8 @@ h2 {
 
 /* ---- 布局壳 ---- */
 
-main {
+/* 须带 .wrap：内联层的 .wrap { padding: 0 … } 优先级高于元素选择器，会把上下内边距清零 */
+main.wrap {
   padding-block: 2rem 3rem;
 }
 
@@ -192,7 +193,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding: 1.5rem 0 1.75rem;
+  padding: 0 0 1.75rem;
   animation: rise .6s var(--ease) both;
 }
 
@@ -268,15 +269,15 @@ main {
 }
 
 .post-card {
-  padding: 1.1rem 1.25rem;
+  padding: 1.2rem 1.4rem;
   animation: rise .55s var(--ease) both;
   animation-delay: var(--d, 0ms);
 }
 
+/* 悬停只提亮描边、轻微上浮：25 张卡片同屏，强光晕会显得吵 */
 .post-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow), 0 0 26px -8px var(--accent);
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
 }
 
 /* 卡片主体：文字在左、头图缩略图在右 */
@@ -294,6 +295,7 @@ main {
 
 .post-thumb {
   flex: 0 0 9.5rem;
+  border: 1px solid var(--border);
   border-radius: var(--radius-s);
   overflow: hidden;
   background: var(--surface-2);
@@ -312,10 +314,11 @@ main {
 }
 
 .post-title {
-  margin: 0 0 .45rem;
-  font-size: 1.08rem;
+  margin: 0 0 .35rem;
+  font-size: 1.12rem;
   font-weight: 650;
   line-height: 1.45;
+  letter-spacing: .01em;
 }
 
 .post-title a {
@@ -331,16 +334,40 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .45rem .55rem;
-  margin: 0 0 .5rem;
+  gap: .3rem .75rem;
+  margin: 0 0 .55rem;
+  color: var(--faint);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 元信息行里的标签降为「#文字」，不用胶囊：列表、预览、搜索、随机弹层同一行内共用。
+   标签云（.cloud）仍是胶囊，不受影响 */
+.post-meta .tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: inherit;
+}
+
+.post-meta .tag::before {
+  content: "#";
+  margin-right: .1em;
+  color: var(--faint);
+}
+
+.post-meta a.tag:hover,
+.post-meta a.tag:hover::before {
+  color: var(--accent);
 }
 
 .post-summary {
   margin: 0;
   color: var(--muted);
   font-size: .92rem;
+  line-height: 1.7;
   /* 摘要里可能夹带超长 URL，任意位置可断行，防止窄屏横向溢出 */
   overflow-wrap: anywhere;
   /* 摘要固定两行，列表节奏整齐 */
@@ -426,9 +453,6 @@ a.tag:hover {
 }
 
 .issue-badge {
-  padding: .05rem .5rem;
-  border: 1px dashed var(--border);
-  border-radius: 999px;
   color: var(--faint);
   font-family: var(--mono);
   font-size: .78rem;
@@ -627,9 +651,8 @@ a.tag:hover {
 }
 
 .tile:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow), 0 0 26px -8px var(--accent);
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
 }
 
 .tile .stat-num {
@@ -645,17 +668,20 @@ a.tag:hover {
 }
 
 .prose h2 {
-  margin: 1.8rem 0 .7rem;
+  margin: 2rem 0 .8rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.28rem;
 }
 
 .prose h3 {
-  margin: 1.4rem 0 .5rem;
-  font-size: 1.08rem;
+  margin: 1.6rem 0 .6rem;
+  font-size: 1.1rem;
   font-weight: 650;
 }
 
 .prose p {
-  margin: .8rem 0;
+  margin: .9rem 0;
 }
 
 .prose ul,
@@ -690,6 +716,8 @@ a.tag:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   background: var(--surface-2);
+  font-size: .9rem;
+  line-height: 1.6;
   overflow-x: auto;
 }
 
@@ -697,12 +725,15 @@ a.tag:hover {
   padding: 0;
   border: 0;
   background: none;
+  font-size: inherit;
 }
 
 .prose blockquote {
-  margin: 1rem 0;
-  padding: .2rem 1rem;
-  border-left: 3px solid var(--accent);
+  margin: 1.1rem 0;
+  padding: .3rem 1rem;
+  border-left: 3px solid var(--accent-line);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  background: var(--surface-2);
   color: var(--muted);
 }
 
@@ -731,7 +762,7 @@ a.tag:hover {
 /* ---- 预览卡片（single.html：站内兜底页，不自动跳转） ---- */
 
 .preview-card {
-  padding: 1.75rem 1.6rem;
+  padding: 2.1rem 2.4rem;
   animation: rise .5s var(--ease) both;
   /* 配合 .preview-cover 的负 margin 撑满卡片宽并裁出圆角 */
   overflow: hidden;
@@ -740,7 +771,7 @@ a.tag:hover {
 /* 头图：负 margin 抵消卡片 padding，贴卡片顶部撑满整宽。
    figure 自带外边距会破坏撑满观感，在 margin 里一并清掉 */
 .preview-cover {
-  margin: -1.75rem -1.6rem 1.25rem;
+  margin: -2.1rem -2.4rem 1.5rem;
 }
 
 .preview-cover img {
@@ -751,16 +782,23 @@ a.tag:hover {
 }
 
 .preview-card h1 {
-  margin: 0 0 .5rem;
-  font-size: 1.5rem;
-  line-height: 1.35;
+  margin: 0 0 .6rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  letter-spacing: .01em;
 }
 
-/* 标题尾部的 GitHub 评论入口：胶囊小按钮 */
+/* 预览页元信息与正文之间加分隔线，标题区与阅读区分开 */
+.preview-card > .post-meta {
+  margin-bottom: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 元信息行尾的 GitHub 评论入口：推到行尾的胶囊小按钮，不挤占标题 */
 .preview-card .title-gh {
-  display: inline-block;
-  margin-left: .5rem;
-  padding: .22rem .7rem;
+  margin-left: auto;
+  padding: .15rem .7rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-2);
@@ -769,7 +807,6 @@ a.tag:hover {
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
-  vertical-align: .25rem;
   white-space: nowrap;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
               transform var(--dur) var(--ease);
@@ -781,10 +818,13 @@ a.tag:hover {
   transform: translateY(-2px);
 }
 
-/* 正文完整渲染：复用 .prose 排版，去掉它自带的卡片内边距 */
-.preview-content {
+/* 正文完整渲染：复用 .prose 排版，去掉它自带的卡片内边距。
+   用双类选择器：窄屏媒体查询里的 .prose 内边距写在后面，单类会被它覆盖 */
+.prose.preview-content {
   padding: 0;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  font-size: 1.02rem;
+  line-height: 1.85;
 }
 
 /* 无正文时的兜底摘要不做列表页那样的两行截断 */
@@ -1201,30 +1241,22 @@ mark {
   justify-content: center;
   height: 2.1rem;
   padding: 0 .7rem;
-  /* 透明边框占位：浅色主题换成描边时盒子尺寸不变 */
-  border: 1px solid transparent;
+  /* header 里实心渐变太重：两种主题都用淡底 + 强调色文字 */
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius-s);
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  color: #061018;
+  background: var(--accent-soft);
+  color: var(--accent);
   font: inherit;
   font-size: .85rem;
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-              color var(--dur) var(--ease);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 .btn-random:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px -8px var(--accent);
-}
-
-/* 浅色下实心渐变偏重，改为淡底 + 强调色文字 */
-:root[data-theme="light"] .btn-random {
-  background: rgba(8, 145, 178, .12);
-  border-color: rgba(8, 145, 178, .30);
-  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ---- 动效 ---- */
@@ -1316,7 +1348,6 @@ mark {
   }
 
   .hero {
-    padding-top: 1rem;
     /* 窄屏：统计回到标题下方，避免挤压标题 */
     flex-direction: column;
     align-items: flex-start;
@@ -1335,15 +1366,18 @@ mark {
   }
 
   .post-card {
-    padding: .95rem 1rem;
+    padding: 1rem 1.05rem;
   }
 
+  /* 窄屏缩略图缩小并顶部对齐，标题不被挤成逐字折行 */
   .post-card-body {
+    align-items: flex-start;
     gap: .8rem;
   }
 
   .post-thumb {
-    flex-basis: 7.5rem;
+    flex-basis: 5.5rem;
+    margin-top: .3rem;
   }
 
   .prose {

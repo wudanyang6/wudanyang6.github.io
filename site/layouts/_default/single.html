@@ -3,14 +3,12 @@
   {{- with .Params.cover }}
   <figure class="preview-cover"><img src="{{ . }}" alt="{{ $.Title }}" fetchpriority="high" decoding="async" /></figure>
   {{- end }}
-  <h1 class="preview-title">
-    {{ .Title }}
-    {{ with .Params.externalURL }}<a class="title-gh" href="{{ . }}" rel="noopener" title="前往 GitHub 评论">💬 去评论</a>{{ end }}
-  </h1>
+  <h1 class="preview-title">{{ .Title }}</h1>
   <p class="post-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-    {{ with .Params.issue }}<span class="issue-badge">#{{ . }}</span>{{ end }}
+    {{ with .Params.issue }}<span class="issue-badge">issue #{{ . }}</span>{{ end }}
     {{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}
+    {{ with .Params.externalURL }}<a class="title-gh" href="{{ . }}" rel="noopener" title="前往 GitHub 评论">💬 去评论</a>{{ end }}
   </p>
   {{ with .Content }}
   <div class="prose preview-content">{{ . }}</div>

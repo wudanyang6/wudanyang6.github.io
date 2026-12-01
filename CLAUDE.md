@@ -46,7 +46,7 @@ hugo --source site --destination public
 - 复用点：文章列表 `partials/post-list.html`、分页 `partials/pagination.html`（首页与 taxonomy 共用，每页篇数在 `hugo.toml [pagination] pagerSize`）、图表 `partials/traffic-chart.html`（div 柱，不用 SVG——天数可变，flex 自适应）
 - 搜索：`layouts/search.html` 原生 JS 客户端过滤（零依赖、无外部请求），数据来自 home 的 `SearchIndex` 输出格式 → `search-index.json`（字段见 `layouts/index.searchindex.json`）；支持多词 AND 与 `?q=` 直达
 - 归档：`layouts/archive.html` 用 `GroupByDate "2006-01"` 按月分组（新月份自动成组），行内只显示「日」；**刻意不分页**——归档页的价值就是完整纵览，别按首页的做法给它加分页
-- 随机一篇：header 里的按钮（`partials/random-button.html`），点击时才拉 `search-index.json` 随机取一条跳 GitHub 原文——复用搜索索引，不额外产出数据文件；浅色主题下用淡底而非实心渐变（header 里实心太重）
+- 随机一篇：header 里的按钮（`partials/random-button.html`），点击时才拉 `search-index.json` 随机取一条跳 GitHub 原文——复用搜索索引，不额外产出数据文件；两种主题都用淡底（`--accent-soft`/`--accent-line`）而非实心渐变（header 里实心太重）
 - RSS 输出 `feed.xml`（保持既有订阅地址，别改 baseName）
 - goldmark typographer 关闭：RSS 是 XML，引号转 `&ldquo;` 等未定义实体会破坏良构——改 markup 配置前想清楚
 - `unsafe = true`：正文允许内嵌 HTML

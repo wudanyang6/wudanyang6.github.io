@@ -33,7 +33,12 @@ home = ["HTML", "RSS", "SearchIndex"]
 [markup.goldmark]
 [markup.goldmark.renderer]
 unsafe = true  # 正文里偶尔有内嵌 HTML
+hardWraps = true  # 与 GitHub issue 渲染一致：段内单换行即换行，否则因果链、清单类正文会挤成一段
 [markup.goldmark.extensions]
 [markup.goldmark.extensions.typographer]
 # 关掉引号转 HTML 命名实体（&ldquo; 等）：RSS 是 XML，未定义实体会破坏良构
 enabled = false
+
+# 代码高亮配色：默认 monokai 偏棕，与站点藏青底不搭
+[markup.highlight]
+style = "github-dark"
