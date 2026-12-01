@@ -459,6 +459,11 @@
       "date": "2026-11-29",
       "views": 4,
       "uniques": 2
+    },
+    {
+      "date": "2026-11-30",
+      "views": 4,
+      "uniques": 1
     }
   ],
   "paths": [
@@ -483,7 +488,7 @@
     {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 7,
+      "count": 6,
       "uniques": 2
     },
     {
@@ -499,9 +504,9 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/50",
-      "title": "/issues/50",
-      "count": 5,
+      "path": "/wudanyang6/wudanyang6.github.io/issues/40",
+      "title": "/issues/40",
+      "count": 3,
       "uniques": 3
     },
     {
@@ -511,14 +516,14 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/40",
-      "title": "/issues/40",
-      "count": 2,
-      "uniques": 2
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io//issues",
       "title": "//issues",
+      "count": 2,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
+      "title": "/issues/64",
       "count": 2,
       "uniques": 1
     }
@@ -526,8 +531,8 @@
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 19,
-      "uniques": 12
+      "count": 15,
+      "uniques": 10
     },
     {
       "referrer": "Bing",
@@ -535,5 +540,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-11-30T11:49:35.929406+00:00"
+  "updated": "2026-12-01T11:59:44.493989+00:00"
 }
