@@ -464,31 +464,24 @@
       "date": "2026-11-30",
       "views": 4,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-01",
+      "views": 1,
+      "uniques": 1
     }
   ],
   "paths": [
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/3",
       "title": "/issues/3",
-      "count": 13,
-      "uniques": 8
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io/labels",
-      "title": "/labels",
-      "count": 13,
-      "uniques": 1
+      "count": 12,
+      "uniques": 7
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
       "title": "/issues",
-      "count": 11,
-      "uniques": 2
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io",
-      "title": "Overview",
-      "count": 6,
+      "count": 8,
       "uniques": 2
     },
     {
@@ -504,35 +497,47 @@
       "uniques": 1
     },
     {
+      "path": "/wudanyang6/wudanyang6.github.io",
+      "title": "Overview",
+      "count": 5,
+      "uniques": 2
+    },
+    {
       "path": "/wudanyang6/wudanyang6.github.io/issues/40",
       "title": "/issues/40",
       "count": 3,
       "uniques": 3
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
-      "title": "/issues/new",
+      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
+      "title": "/issues/64",
       "count": 3,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io//issues",
-      "title": "//issues",
+      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
+      "title": "/issues/new",
       "count": 2,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
-      "title": "/issues/64",
-      "count": 2,
+      "path": "/wudanyang6/wudanyang6.github.io/blob/main/CLAUDE.md",
+      "title": "/blob/main/CLAUDE.md",
+      "count": 1,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/19",
+      "title": "/issues/19",
+      "count": 1,
       "uniques": 1
     }
   ],
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 15,
-      "uniques": 10
+      "count": 13,
+      "uniques": 9
     },
     {
       "referrer": "Bing",
@@ -540,5 +545,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-12-01T19:30:23.726972+00:00"
+  "updated": "2026-12-03T00:39:46.672551+00:00"
 }
