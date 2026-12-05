@@ -474,31 +474,41 @@
       "date": "2026-12-02",
       "views": 5,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-03",
+      "views": 9,
+      "uniques": 4
+    },
+    {
+      "date": "2026-12-04",
+      "views": 0,
+      "uniques": 0
     }
   ],
   "paths": [
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/3",
       "title": "/issues/3",
-      "count": 12,
-      "uniques": 7
+      "count": 10,
+      "uniques": 5
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
       "title": "/issues",
-      "count": 9,
-      "uniques": 2
+      "count": 10,
+      "uniques": 3
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 7,
-      "uniques": 2
+      "count": 8,
+      "uniques": 3
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/graphs/traffic",
       "title": "/graphs/traffic",
-      "count": 6,
+      "count": 7,
       "uniques": 1
     },
     {
@@ -508,21 +518,21 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/40",
-      "title": "/issues/40",
-      "count": 3,
-      "uniques": 3
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io/issues/64",
       "title": "/issues/64",
       "count": 3,
       "uniques": 1
     },
     {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/40",
+      "title": "/issues/40",
+      "count": 2,
+      "uniques": 2
+    },
+    {
       "path": "/wudanyang6/wudanyang6.github.io/issues/new",
       "title": "/issues/new",
-      "count": 3,
+      "count": 2,
       "uniques": 1
     },
     {
@@ -532,8 +542,8 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/19",
-      "title": "/issues/19",
+      "path": "/wudanyang6/wudanyang6.github.io/issues/14",
+      "title": "/issues/14",
       "count": 1,
       "uniques": 1
     }
@@ -541,8 +551,8 @@
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 14,
-      "uniques": 8
+      "count": 13,
+      "uniques": 7
     },
     {
       "referrer": "Bing",
@@ -550,5 +560,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-12-04T03:17:52.956756+00:00"
+  "updated": "2026-12-05T10:52:31.011287+00:00"
 }
