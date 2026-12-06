@@ -484,26 +484,31 @@
       "date": "2026-12-04",
       "views": 0,
       "uniques": 0
+    },
+    {
+      "date": "2026-12-05",
+      "views": 10,
+      "uniques": 1
     }
   ],
   "paths": [
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/3",
-      "title": "/issues/3",
-      "count": 10,
-      "uniques": 5
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
       "title": "/issues",
-      "count": 10,
+      "count": 13,
       "uniques": 3
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 8,
+      "count": 9,
       "uniques": 3
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/3",
+      "title": "/issues/3",
+      "count": 8,
+      "uniques": 4
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/graphs/traffic",
@@ -518,10 +523,10 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
-      "title": "/issues/64",
-      "count": 3,
-      "uniques": 1
+      "path": "/wudanyang6/wudanyang6.github.io/blob/main/CLAUDE.md",
+      "title": "/blob/main/CLAUDE.md",
+      "count": 2,
+      "uniques": 2
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/40",
@@ -530,35 +535,30 @@
       "uniques": 2
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
-      "title": "/issues/new",
+      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
+      "title": "/issues/64",
       "count": 2,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/blob/main/CLAUDE.md",
-      "title": "/blob/main/CLAUDE.md",
-      "count": 1,
+      "path": "/wudanyang6/wudanyang6.github.io/issues/66",
+      "title": "/issues/66",
+      "count": 2,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/14",
-      "title": "/issues/14",
-      "count": 1,
+      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
+      "title": "/issues/new",
+      "count": 2,
       "uniques": 1
     }
   ],
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 13,
-      "uniques": 7
-    },
-    {
-      "referrer": "Bing",
-      "count": 1,
-      "uniques": 1
+      "count": 12,
+      "uniques": 6
     }
   ],
-  "updated": "2026-12-05T15:22:00.746780+00:00"
+  "updated": "2026-12-06T10:31:31.384002+00:00"
 }
