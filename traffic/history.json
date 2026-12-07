@@ -489,37 +489,42 @@
       "date": "2026-12-05",
       "views": 10,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-06",
+      "views": 0,
+      "uniques": 0
     }
   ],
   "paths": [
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
       "title": "/issues",
-      "count": 13,
+      "count": 12,
       "uniques": 3
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 9,
+      "count": 8,
       "uniques": 3
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/3",
       "title": "/issues/3",
-      "count": 8,
+      "count": 6,
       "uniques": 4
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/graphs/traffic",
       "title": "/graphs/traffic",
-      "count": 7,
+      "count": 6,
       "uniques": 1
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/pulse",
       "title": "/pulse",
-      "count": 6,
+      "count": 5,
       "uniques": 1
     },
     {
@@ -560,5 +565,5 @@
       "uniques": 6
     }
   ],
-  "updated": "2026-12-06T10:31:31.384002+00:00"
+  "updated": "2026-12-07T06:37:29.574515+00:00"
 }
