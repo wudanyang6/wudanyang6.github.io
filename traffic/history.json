@@ -504,19 +504,24 @@
       "date": "2026-12-08",
       "views": 0,
       "uniques": 0
+    },
+    {
+      "date": "2026-12-09",
+      "views": 4,
+      "uniques": 2
     }
   ],
   "paths": [
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues",
-      "title": "/issues",
-      "count": 12,
-      "uniques": 3
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 8,
+      "count": 10,
+      "uniques": 4
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues",
+      "title": "/issues",
+      "count": 10,
       "uniques": 3
     },
     {
@@ -528,14 +533,14 @@
     {
       "path": "/wudanyang6/wudanyang6.github.io/graphs/traffic",
       "title": "/graphs/traffic",
-      "count": 5,
+      "count": 4,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/pulse",
-      "title": "/pulse",
-      "count": 4,
-      "uniques": 1
+      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
+      "title": "/issues/64",
+      "count": 3,
+      "uniques": 2
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/28",
@@ -550,10 +555,10 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/blob/main/CLAUDE.md",
-      "title": "/blob/main/CLAUDE.md",
-      "count": 2,
-      "uniques": 2
+      "path": "/wudanyang6/wudanyang6.github.io/pulse",
+      "title": "/pulse",
+      "count": 3,
+      "uniques": 1
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/26",
@@ -571,9 +576,14 @@
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 17,
-      "uniques": 9
+      "count": 18,
+      "uniques": 10
+    },
+    {
+      "referrer": "Bing",
+      "count": 1,
+      "uniques": 1
     }
   ],
-  "updated": "2026-12-11T06:15:59.553574+00:00"
+  "updated": "2026-12-11T18:20:54.803072+00:00"
 }
