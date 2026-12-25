@@ -8,7 +8,7 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     {{ with .Params.issue }}<span class="issue-badge">issue #{{ . }}</span>{{ end }}
     {{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}
-    {{ with .Params.externalURL }}<a class="title-gh" href="{{ . }}" rel="noopener" title="前往 GitHub 评论">💬 去评论</a>{{ end }}
+    {{ with .Params.externalURL }}<a class="title-gh" href="{{ . }}" rel="noopener" title="前往 GitHub 评论"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" /><path d="M8 10h8M8 13h5" /></svg>去评论</a>{{ end }}
   </p>
   {{ with .Content }}
   <div class="prose preview-content">{{ . }}</div>

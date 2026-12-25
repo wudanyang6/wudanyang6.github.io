@@ -25,14 +25,17 @@ a {
 }
 
 h1 {
-  font-size: 1.7rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.3;
   margin: 0 0 .5rem;
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 650;
+  letter-spacing: -.01em;
   margin: 2rem 0 .8rem;
 }
 
@@ -46,7 +49,7 @@ h2 {
 
 /* 须带 .wrap：内联层的 .wrap { padding: 0 … } 优先级高于元素选择器，会把上下内边距清零 */
 main.wrap {
-  padding-block: 2rem 3rem;
+  padding-block: 2rem 3.25rem;
 }
 
 /* 跳转链接：默认移出视口，聚焦时滑入 */
@@ -60,6 +63,8 @@ main.wrap {
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   color: var(--text);
+  font-family: var(--mono);
+  font-size: .85rem;
   transition: top .2s var(--ease);
 }
 
@@ -80,52 +85,72 @@ main.wrap {
 /* 毛玻璃仅在支持的浏览器启用；不支持时 header-bg 本身已足够不透明 */
 @supports (backdrop-filter: blur(12px)) {
   .site-header {
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
   }
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  min-height: 3.5rem;
+  gap: .9rem;
+  min-height: 3.4rem;
 }
 
 .brand {
-  font-size: 1.02rem;
+  font-family: var(--mono);
+  font-size: .98rem;
   font-weight: 700;
-  letter-spacing: .01em;
+  letter-spacing: -.01em;
   text-decoration: none;
   color: var(--text);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease);
+}
+
+.brand::before {
+  content: "> ";
+  color: var(--accent);
+}
+
+.brand::after {
+  content: "_";
+  color: var(--accent);
+  margin-left: 1px;
+  animation: blink 1.1s step-end infinite;
+}
+
+.brand:hover {
+  color: var(--accent);
 }
 
 .site-nav {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: .25rem;
+  gap: .15rem;
 }
 
 .site-nav a {
-  padding: .35rem .6rem;
+  padding: .3rem .55rem;
   border-radius: var(--radius-s);
   color: var(--muted);
-  font-size: .88rem;
+  font-family: var(--mono);
+  font-size: .82rem;
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .site-nav a:hover {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -133,56 +158,40 @@ main.wrap {
   color: var(--muted);
   cursor: pointer;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
+              background-color var(--dur) var(--ease);
 }
 
 .theme-toggle:hover {
-  color: var(--text);
-  border-color: var(--accent);
-  transform: translateY(-1px);
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 .site-footer {
-  margin-top: 1rem;
-  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
+  border-top: 1px dashed var(--border-strong);
 }
 
 .site-footer .wrap {
-  padding-block: 1.25rem;
+  padding-block: 1.35rem;
   color: var(--faint);
-  font-size: .85rem;
+  font-family: var(--mono);
+  font-size: .8rem;
+}
+
+.site-footer .wrap::before {
+  content: "// ";
+  color: var(--accent);
+  opacity: .7;
 }
 
 .site-footer a {
   color: var(--muted);
+  transition: color var(--dur) var(--ease);
 }
 
 .site-footer a:hover {
   color: var(--accent);
-}
-
-/* ---- 渐变文字 ---- */
-
-/* 基线：纯色回退；支持 background-clip 时升级为青紫渐变 */
-.brand,
-.hero-title {
-  color: var(--text);
-}
-
-.stat-num {
-  color: var(--accent);
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .brand,
-  .hero-title,
-  .stat-num,
-  .page-num.is-current {
-    background-image: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
 }
 
 /* ---- hero / 统计 ---- */
@@ -190,11 +199,13 @@ main.wrap {
 .hero {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding: 0 0 1.75rem;
-  animation: rise .6s var(--ease) both;
+  padding: .25rem 0 1.6rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--border-strong);
+  animation: rise .4s var(--ease) both;
 }
 
 .hero-text {
@@ -203,48 +214,72 @@ main.wrap {
 }
 
 .hero-title {
-  margin: 0 0 .5rem;
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  margin: 0 0 .4rem;
+  font-family: var(--mono);
+  font-size: clamp(1.6rem, 4.2vw, 2.15rem);
   font-weight: 700;
-  letter-spacing: -.015em;
+  letter-spacing: -.02em;
   line-height: 1.25;
+  color: var(--text);
+}
+
+.hero-title::before {
+  content: "~/";
+  color: var(--accent);
+  font-weight: 500;
+  margin-right: .15rem;
 }
 
 .hero-desc {
   margin: 0;
   color: var(--muted);
+  font-family: var(--mono);
+  font-size: .88rem;
+}
+
+.hero-desc::before {
+  content: "// ";
+  color: var(--faint);
 }
 
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.75rem;
+  gap: .65rem;
 }
 
 .stat {
   display: flex;
   flex-direction: column;
   gap: .1rem;
+  padding: .45rem .8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
 }
 
 .stat-num {
-  font-size: 1.6rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -.02em;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
   color: var(--faint);
-  font-size: .82rem;
-  letter-spacing: .02em;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
 }
 
 /* ---- 卡片 ---- */
 
 .card {
   position: relative;
-  background: var(--surface-solid);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -252,32 +287,23 @@ main.wrap {
               box-shadow var(--dur) var(--ease);
 }
 
-/* 毛玻璃门控：不支持 backdrop-filter 的浏览器保留上面的不透明面 */
-@supports (backdrop-filter: blur(12px)) {
-  .card {
-    background: var(--surface);
-    backdrop-filter: blur(12px) saturate(1.2);
-    -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  }
-}
-
 /* ---- 文章卡片列表 ---- */
 
 .post-list {
   display: grid;
-  gap: .9rem;
+  gap: .75rem;
 }
 
 .post-card {
-  padding: 1.2rem 1.4rem;
-  animation: rise .55s var(--ease) both;
+  padding: 1.15rem 1.35rem;
+  animation: rise .4s var(--ease) both;
   animation-delay: var(--d, 0ms);
 }
 
-/* 悬停只提亮描边、轻微上浮：25 张卡片同屏，强光晕会显得吵 */
+/* 悬停激活左侧蓝线导轨 + 提亮边框，类似 IDE 面板焦点 */
 .post-card:hover {
-  transform: translateY(-2px);
   border-color: var(--accent-line);
+  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
 }
 
 /* 卡片主体：文字在左、头图缩略图在右 */
@@ -310,15 +336,15 @@ main.wrap {
 }
 
 .post-card:hover .post-thumb img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .post-title {
   margin: 0 0 .35rem;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 650;
   line-height: 1.45;
-  letter-spacing: .01em;
+  letter-spacing: -.005em;
 }
 
 .post-title a {
@@ -335,14 +361,15 @@ main.wrap {
   flex-wrap: wrap;
   align-items: center;
   gap: .3rem .75rem;
-  margin: 0 0 .55rem;
+  margin: 0 0 .5rem;
   color: var(--faint);
-  font-size: .82rem;
+  font-family: var(--mono);
+  font-size: .78rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* 元信息行里的标签降为「#文字」，不用胶囊：列表、预览、搜索、随机弹层同一行内共用。
-   标签云（.cloud）仍是胶囊，不受影响 */
+/* 元信息行里的标签降为「#文字」，不用方框：列表、预览、搜索、随机弹层同一行内共用。
+   标签云（.cloud）仍是标签块，不受影响 */
 .post-meta .tag {
   padding: 0;
   border: 0;
@@ -355,18 +382,21 @@ main.wrap {
 .post-meta .tag::before {
   content: "#";
   margin-right: .1em;
-  color: var(--faint);
+  color: var(--accent);
+  opacity: .75;
 }
 
 .post-meta a.tag:hover,
 .post-meta a.tag:hover::before {
+  background: none;
   color: var(--accent);
+  opacity: 1;
 }
 
 .post-summary {
   margin: 0;
   color: var(--muted);
-  font-size: .92rem;
+  font-size: .91rem;
   line-height: 1.7;
   /* 摘要里可能夹带超长 URL，任意位置可断行，防止窄屏横向溢出 */
   overflow-wrap: anywhere;
@@ -380,22 +410,23 @@ main.wrap {
 
 /* ---- 分页 ---- */
 
-/* 极简文字流：无边框无底色，当前页靠渐变文字与字重区分 */
+/* 终端风等宽分页：当前页用蓝框浅底标识 */
 .pagination {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: .3rem 1.2rem;
+  align-items: center;
+  gap: .35rem 1rem;
   margin-top: 1.75rem;
-  font-size: .9rem;
-  animation: rise .5s var(--ease) both;
+  font-family: var(--mono);
+  font-size: .84rem;
+  animation: rise .35s var(--ease) both;
 }
 
 .page-nums {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: .3rem .9rem;
+  align-items: center;
+  gap: .3rem .65rem;
 }
 
 .page-btn,
@@ -410,8 +441,11 @@ main.wrap {
   color: var(--accent);
 }
 
-/* 当前页基线：强调色加粗；支持 background-clip 时由上方「渐变文字」小节升级为青紫渐变 */
 .page-num.is-current {
+  padding: .08rem .48rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
   color: var(--accent);
   font-weight: 700;
 }
@@ -430,7 +464,8 @@ main.wrap {
 .page-meta {
   margin-left: auto;
   color: var(--faint);
-  font-size: .82rem;
+  font-family: var(--mono);
+  font-size: .78rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -438,24 +473,27 @@ main.wrap {
 
 .tag {
   display: inline-block;
-  padding: .12rem .6rem;
-  border-radius: 999px;
-  background: var(--surface-2);
+  padding: .16rem .6rem;
+  border-radius: var(--radius-s);
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-size: .8rem;
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  font-family: var(--mono);
+  font-size: .78rem;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
 }
 
 a.tag:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 .issue-badge {
   color: var(--faint);
   font-family: var(--mono);
-  font-size: .78rem;
+  font-size: .76rem;
 }
 
 /* 标签云：字号随出现次数增长（--n 由模板注入，封顶 20 档） */
@@ -467,7 +505,14 @@ a.tag:hover {
 }
 
 .cloud .tag {
-  font-size: calc(.85rem + min(var(--n), 20) * .02rem);
+  font-size: calc(.8rem + min(var(--n), 20) * .02rem);
+}
+
+.cloud .tag::before {
+  content: "#";
+  margin-right: .15em;
+  color: var(--accent);
+  opacity: .75;
 }
 
 .tag-count {
@@ -479,28 +524,41 @@ a.tag:hover {
 
 .table-wrap {
   overflow-x: auto;
-  background: var(--surface-solid);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .table {
   width: 100%;
   min-width: 520px; /* 窄屏转为横向滚动而非挤压列 */
   border-collapse: collapse;
-  font-size: .9rem;
+  font-size: .88rem;
 }
 
 .table th,
 .table td {
-  padding: .55rem .8rem;
+  padding: .6rem .85rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 
 .table td:first-child,
 .table .num {
   white-space: nowrap;
+  font-family: var(--mono);
+  font-size: .82rem;
 }
 
 .table tbody tr:last-child td {
@@ -508,7 +566,7 @@ a.tag:hover {
 }
 
 .table tbody tr:hover {
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .table a:hover {
@@ -529,7 +587,7 @@ a.tag:hover {
   gap: 3px;
   height: 150px;
   padding: 0 2px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
   background-image: repeating-linear-gradient(to top, var(--border) 0 1px, transparent 1px 25%);
 }
 
@@ -537,17 +595,19 @@ a.tag:hover {
   position: relative;
   flex: 1;
   min-width: 2px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  opacity: .88;
   transform-origin: bottom;
-  animation: grow .5s var(--ease) backwards;
+  animation: grow .45s var(--ease) backwards;
   animation-delay: var(--d, 0ms);
-  transition: filter .2s var(--ease);
+  transition: opacity .15s var(--ease), filter .15s var(--ease);
 }
 
 .bar:hover {
   z-index: 2;
-  filter: brightness(1.25) drop-shadow(0 0 6px var(--accent));
+  opacity: 1;
+  filter: brightness(1.15);
 }
 
 /* tooltip 内容来自 data-tip，避免 JS */
@@ -557,16 +617,18 @@ a.tag:hover {
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%) translateY(4px);
-  padding: .3rem .55rem;
-  border: 1px solid var(--border);
+  padding: .28rem .55rem;
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius-s);
   background: var(--surface-solid);
+  box-shadow: var(--shadow-hover);
   color: var(--text);
-  font-size: .76rem;
+  font-family: var(--mono);
+  font-size: .74rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .18s var(--ease), transform .18s var(--ease);
+  transition: opacity .16s var(--ease), transform .16s var(--ease);
   z-index: 5;
 }
 
@@ -587,6 +649,7 @@ a.tag:hover {
   min-width: 0;
   text-align: center;
   color: var(--faint);
+  font-family: var(--mono);
   font-size: .68rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -597,7 +660,7 @@ a.tag:hover {
 .refs {
   display: grid;
   gap: .9rem;
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.25rem;
 }
 
 .ref-head {
@@ -605,7 +668,8 @@ a.tag:hover {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: .35rem;
-  font-size: .88rem;
+  font-family: var(--mono);
+  font-size: .82rem;
 }
 
 .ref-name {
@@ -620,8 +684,8 @@ a.tag:hover {
 }
 
 .ref-track {
-  height: 8px;
-  border-radius: 999px;
+  height: 6px;
+  border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -629,9 +693,9 @@ a.tag:hover {
 .ref-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
   transform-origin: left;
-  animation: grow-x .6s var(--ease) backwards;
+  animation: grow-x .5s var(--ease) backwards;
 }
 
 /* ---- 统计瓦片 ---- */
@@ -639,7 +703,7 @@ a.tag:hover {
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: .8rem;
+  gap: .75rem;
   margin: 1rem 0 2rem;
 }
 
@@ -647,22 +711,22 @@ a.tag:hover {
   display: flex;
   flex-direction: column;
   gap: .15rem;
-  padding: .9rem 1.1rem;
+  padding: .9rem 1.05rem;
 }
 
 .tile:hover {
-  transform: translateY(-2px);
   border-color: var(--accent-line);
+  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
 }
 
 .tile .stat-num {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
 }
 
 /* ---- prose（about 与正文容器） ---- */
 
 .prose {
-  padding: 1.5rem 1.6rem;
+  padding: 1.5rem 1.65rem;
   /* 正文同摘要：长 URL 不撑破容器 */
   overflow-wrap: anywhere;
 }
@@ -670,14 +734,30 @@ a.tag:hover {
 .prose h2 {
   margin: 2rem 0 .8rem;
   padding-bottom: .35rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 1.28rem;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: 1.22rem;
+}
+
+.prose h2::before {
+  content: "## ";
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 500;
+  opacity: .75;
 }
 
 .prose h3 {
   margin: 1.6rem 0 .6rem;
-  font-size: 1.1rem;
+  font-size: 1.06rem;
   font-weight: 650;
+}
+
+.prose h3::before {
+  content: "### ";
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 500;
+  opacity: .65;
 }
 
 .prose p {
@@ -703,21 +783,23 @@ a.tag:hover {
 }
 
 .prose code {
-  padding: .08em .35em;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-2);
-  font-family: var(--mono);
-  font-size: .88em;
-}
-
-.prose pre {
-  padding: .9rem 1rem;
+  padding: .1em .38em;
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   background: var(--surface-2);
-  font-size: .9rem;
-  line-height: 1.6;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .86em;
+}
+
+.prose pre {
+  padding: .95rem 1.1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  font-size: .88rem;
+  line-height: 1.65;
   overflow-x: auto;
 }
 
@@ -725,26 +807,28 @@ a.tag:hover {
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
   font-size: inherit;
 }
 
 .prose blockquote {
   margin: 1.1rem 0;
-  padding: .3rem 1rem;
-  border-left: 3px solid var(--accent-line);
+  padding: .5rem 1rem;
+  border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  background: var(--surface-2);
+  background: var(--accent-soft);
   color: var(--muted);
 }
 
 .prose hr {
   margin: 2rem 0;
   border: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed var(--border-strong);
 }
 
 .prose img {
   height: auto;
+  border: 1px solid var(--border);
   border-radius: var(--radius-s);
 }
 
@@ -762,8 +846,8 @@ a.tag:hover {
 /* ---- 预览卡片（single.html：站内兜底页，不自动跳转） ---- */
 
 .preview-card {
-  padding: 2.1rem 2.4rem;
-  animation: rise .5s var(--ease) both;
+  padding: 2rem 2.25rem;
+  animation: rise .4s var(--ease) both;
   /* 配合 .preview-cover 的负 margin 撑满卡片宽并裁出圆角 */
   overflow: hidden;
 }
@@ -771,7 +855,7 @@ a.tag:hover {
 /* 头图：负 margin 抵消卡片 padding，贴卡片顶部撑满整宽。
    figure 自带外边距会破坏撑满观感，在 margin 里一并清掉 */
 .preview-cover {
-  margin: -2.1rem -2.4rem 1.5rem;
+  margin: -2rem -2.25rem 1.5rem;
 }
 
 .preview-cover img {
@@ -783,39 +867,43 @@ a.tag:hover {
 
 .preview-card h1 {
   margin: 0 0 .6rem;
-  font-size: 1.6rem;
+  font-size: 1.52rem;
   line-height: 1.4;
-  letter-spacing: .01em;
+  letter-spacing: -.015em;
 }
 
-/* 预览页元信息与正文之间加分隔线，标题区与阅读区分开 */
+/* 预览页元信息与正文之间加虚线分隔，标题区与阅读区分开 */
 .preview-card > .post-meta {
   margin-bottom: 0;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border-strong);
 }
 
-/* 元信息行尾的 GitHub 评论入口：推到行尾的胶囊小按钮，不挤占标题 */
+/* 元信息行尾的 GitHub 评论入口：推到行尾的终端风小按钮，不挤占标题 */
 .preview-card .title-gh {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
   margin-left: auto;
-  padding: .15rem .7rem;
+  padding: .16rem .65rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   background: var(--surface-2);
   color: var(--muted);
-  font-size: .8rem;
+  font-family: var(--mono);
+  font-size: .78rem;
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
+              background-color var(--dur) var(--ease);
 }
 
 .preview-card .title-gh:hover {
   color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 /* 正文完整渲染：复用 .prose 排版，去掉它自带的卡片内边距。
@@ -823,7 +911,7 @@ a.tag:hover {
 .prose.preview-content {
   padding: 0;
   margin-top: 1.25rem;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.85;
 }
 
@@ -836,45 +924,49 @@ a.tag:hover {
 .preview-note {
   margin: 1.25rem 0 0;
   color: var(--faint);
-  font-size: .85rem;
+  font-family: var(--mono);
+  font-size: .8rem;
 }
 
-/* 预览页底部的评论按钮：弱化实心渐变，降为描边幽灵按钮，
-   尺寸与「手气不错」弹窗里的次要按钮一致，避免视觉过重 */
+/* 预览页底部的评论按钮：描边次要按钮，避免视觉过重 */
 .preview-card .btn {
   display: inline-block;
-  padding: .32rem .95rem;
+  padding: .36rem .9rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
   color: var(--muted);
-  font-size: .88rem;
+  font-family: var(--mono);
+  font-size: .84rem;
   font-weight: 600;
   line-height: 1.6;
   box-shadow: none;
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
 }
 
 .preview-card .btn:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
   transform: none;
   box-shadow: none;
 }
 
 .btn {
   display: inline-block;
-  padding: .6rem 1.15rem;
-  border-radius: 999px;
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  color: #061018;
+  padding: .52rem 1.05rem;
+  border-radius: var(--radius-s);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--mono);
+  font-size: .86rem;
   font-weight: 650;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -8px var(--accent);
+  background: var(--btn-bg-hover);
 }
 
 /* ---- 辅助文字 ---- */
@@ -882,18 +974,22 @@ a.tag:hover {
 .page-meta {
   margin: .25rem 0 1.25rem;
   color: var(--muted);
-  font-size: .88rem;
+  font-family: var(--mono);
+  font-size: .82rem;
 }
 
 .note {
   margin-top: 1.5rem;
   color: var(--faint);
-  font-size: .82rem;
+  font-family: var(--mono);
+  font-size: .78rem;
 }
 
 .empty {
   padding: 1.5rem 0;
   color: var(--muted);
+  font-family: var(--mono);
+  font-size: .88rem;
 }
 
 /* ---- 随机一篇：确认弹层 ---- */
@@ -906,11 +1002,11 @@ a.tag:hover {
   z-index: 70;
   padding: 0;
   border: 0;
-  background: rgba(2, 6, 23, .55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   cursor: default;
-  animation: fade .25s var(--ease) both;
+  animation: fade .18s var(--ease) both;
 }
 
 .random-dialog[hidden] {
@@ -935,8 +1031,10 @@ a.tag:hover {
   position: relative;
   z-index: 71;
   width: min(34rem, 100%);
-  padding: 2rem 2.1rem 1.9rem;
-  animation: rise .35s var(--ease) both;
+  padding: 1.85rem 2rem 1.75rem;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  animation: rise .25s var(--ease) both;
 }
 
 /* 关闭按钮：卡片右上角 */
@@ -947,41 +1045,50 @@ a.tag:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.85rem;
+  height: 1.85rem;
   border: 1px solid transparent;
   border-radius: var(--radius-s);
   background: transparent;
   color: var(--faint);
-  font-size: .95rem;
+  font-family: var(--mono);
+  font-size: .92rem;
   line-height: 1;
   cursor: pointer;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
+              background-color var(--dur) var(--ease);
 }
 
 .random-close:hover {
   color: var(--accent);
-  border-color: var(--border);
-  transform: rotate(90deg);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 .random-head {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
   margin: 0 0 .6rem;
   padding-right: 2.4rem;   /* 给右上角关闭按钮留位 */
   color: var(--faint);
-  font-size: .88rem;
+  font-family: var(--mono);
+  font-size: .82rem;
+}
+
+.random-head .ico {
+  color: var(--accent);
 }
 
 /* 换一篇时重播：JS 摘类 → reflow → 挂类 */
 .random-body.is-reroll {
-  animation: rise .35s var(--ease) both;
+  animation: rise .25s var(--ease) both;
 }
 
 .random-title {
   display: block;
   color: var(--text);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 650;
   line-height: 1.45;
   transition: color var(--dur) var(--ease);
@@ -998,7 +1105,7 @@ a.tag:hover {
 .random-summary {
   margin: .6rem 0 0;
   color: var(--muted);
-  font-size: .92rem;
+  font-size: .91rem;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1010,13 +1117,13 @@ a.tag:hover {
   display: flex;
   justify-content: flex-end;
   gap: .6rem;
-  margin-top: 1.1rem;
+  margin-top: 1.25rem;
 }
 
 .random-actions .btn {
   border: 0;
   cursor: pointer;
-  font: inherit;
+  font-family: var(--mono);
 }
 
 .random-actions .btn:disabled {
@@ -1026,40 +1133,46 @@ a.tag:hover {
   box-shadow: none;
 }
 
-/* 次要按钮：描边胶囊，与 .btn 并排时弱化层级 */
+/* 次要按钮：极客描边按钮，与 .btn 并排时弱化层级 */
 .btn-ghost {
-  display: inline-block;
-  padding: .6rem 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .52rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
   color: var(--muted);
-  font: inherit;
+  font-family: var(--mono);
+  font-size: .86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-line);
   color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* ---- 搜索页 ---- */
 
 .search-panel {
-  padding: 1.5rem 1.6rem;
-  animation: rise .5s var(--ease) both;
+  padding: 1.5rem 1.65rem;
+  animation: rise .4s var(--ease) both;
 }
 
 .search-input {
   width: 100%;
-  padding: .7rem .95rem;
-  border: 1px solid var(--border);
+  padding: .68rem .95rem;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
-  background: var(--surface-2);
+  background: var(--bg);
   color: var(--text);
-  font: inherit;
+  font-family: var(--mono);
+  font-size: .92rem;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
@@ -1067,32 +1180,39 @@ a.tag:hover {
   color: var(--faint);
 }
 
-/* 输入框聚焦用描边 + 光晕替代全局 outline，避免双层焦点框 */
+/* 输入框聚焦用描边 + 蓝色焦点环替代全局 outline，避免双层焦点框 */
 .search-input:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 20px -6px var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .search-hint {
   margin: .8rem 0 0;
   color: var(--faint);
-  font-size: .85rem;
+  font-family: var(--mono);
+  font-size: .8rem;
 }
 
 .search-results {
   display: grid;
-  gap: .9rem;
+  gap: .75rem;
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .search-item {
-  padding: .9rem 1rem;
+  padding: .95rem 1.05rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  background: var(--surface-2);
+  background: var(--bg);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.search-item:hover {
+  border-color: var(--accent-line);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 /* 条目主体：文字在左、缩略图在右（与首页卡片同一套 post-thumb） */
@@ -1134,18 +1254,20 @@ a.tag:hover {
   overflow: hidden;
 }
 
-/* 命中词高亮：默认 mark 是黄底黑字，改为强调色文字融入主题 */
+/* 命中词高亮：默认 mark 是黄底黑字，改为淡蓝底 + 强调色文字融入主题 */
 mark {
-  background: transparent;
+  background: var(--accent-soft);
   color: var(--accent);
+  padding: .05em .22em;
+  border-radius: 3px;
   font-weight: 650;
 }
 
 /* ---- 归档页 ---- */
 
 .archive-panel {
-  padding: 1.5rem 1.6rem;
-  animation: rise .5s var(--ease) both;
+  padding: 1.5rem 1.65rem;
+  animation: rise .4s var(--ease) both;
 }
 
 /* 长列表视口外条目跳过渲染：contains-intrinsic-size 给预估高度
@@ -1167,13 +1289,21 @@ mark {
   display: flex;
   align-items: baseline;
   gap: .6rem;
-  margin: 0 0 .35rem;
+  margin: 0 0 .4rem;
+  font-family: var(--mono);
+  font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
+}
+
+.archive-year-label::before {
+  content: "//";
+  color: var(--accent);
+  opacity: .75;
 }
 
 .archive-year-count {
   color: var(--faint);
-  font-size: .8rem;
+  font-size: .78rem;
   font-weight: 400;
 }
 
@@ -1186,11 +1316,11 @@ mark {
 /* grid 而非 flex：flex 会把整项换行，长标题时日期被挤到独立一行 */
 .archive-item {
   display: grid;
-  grid-template-columns: 1.8rem 1fr auto;
+  grid-template-columns: 2rem 1fr auto;
   align-items: baseline;
   gap: .1rem .7rem;
-  padding: .45rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: .48rem 0;
+  border-bottom: 1px dashed var(--border);
 }
 
 .archive-item:last-child {
@@ -1198,9 +1328,10 @@ mark {
 }
 
 .archive-date {
-  min-width: 1.8rem;
+  min-width: 2rem;
   color: var(--faint);
-  font-size: .84rem;
+  font-family: var(--mono);
+  font-size: .8rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1216,7 +1347,8 @@ mark {
 /* 标签推到行尾并弱化：归档页的主角是标题 */
 .archive-tags {
   color: var(--faint);
-  font-size: .8rem;
+  font-family: var(--mono);
+  font-size: .76rem;
   text-align: right;
 }
 
@@ -1235,36 +1367,47 @@ mark {
 
 /* ---- 随机文章按钮（header 内，与主题切换并排） ---- */
 
+.ico {
+  display: block;
+  flex-shrink: 0;
+}
+
 .btn-random {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.1rem;
-  padding: 0 .7rem;
-  /* header 里实心渐变太重：两种主题都用淡底 + 强调色文字 */
+  gap: .38rem;
+  height: 2rem;
+  padding: 0 .68rem;
+  /* header 里实心按钮太重：两种主题都用淡蓝底 + 强调色文字 */
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-s);
   background: var(--accent-soft);
   color: var(--accent);
-  font: inherit;
-  font-size: .85rem;
-  font-weight: 650;
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .btn-random:hover {
-  transform: translateY(-1px);
   border-color: var(--accent);
 }
 
 /* ---- 动效 ---- */
 
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -1307,6 +1450,10 @@ mark {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .brand::after {
+    animation: none;
   }
 
   .post-card:hover,
@@ -1354,15 +1501,15 @@ mark {
   }
 
   .hero-title {
-    font-size: 1.65rem;
+    font-size: 1.5rem;
   }
 
   .stats {
-    gap: 1.25rem;
+    gap: .5rem;
   }
 
   .stat-num {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
   }
 
   .post-card {
