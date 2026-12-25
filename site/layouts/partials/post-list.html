@@ -12,7 +12,7 @@
           <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
           {{ range $p.GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}
         </p>
-        {{ with $p.Params.summary }}<p class="post-summary">{{ . }}</p>{{ end }}
+        {{ with $p.RawSummary }}<p class="post-summary">{{ . }}</p>{{ end }}
       </div>
       {{- with $p.Params.cover }}
       <a class="post-thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">

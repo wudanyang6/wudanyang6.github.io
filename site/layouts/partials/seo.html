@@ -3,7 +3,7 @@
        描述优先级：页面 description → 页面 summary（预览页的纯文本摘要）→ 站点描述。 */ -}}
 {{- $title := .Title -}}
 {{- if .IsHome }}{{ $title = .Site.Title }}{{ end -}}
-{{- $desc := .Params.description | default .Params.summary | default .Site.Params.description -}}
+{{- $desc := .Params.description | default .RawSummary | default .Site.Params.description -}}
 {{- $ogImage := "og.png" | absURL -}}
 {{- /* 预览页有头图时 og:image / twitter:image 用提取的首图（绝对 URL，社交爬虫不受站内 CSP 限制） */ -}}
 {{- with .Params.cover }}{{ $ogImage = . }}{{ end -}}

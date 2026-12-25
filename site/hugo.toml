@@ -1,5 +1,5 @@
 baseURL = "https://wudanyang6.github.io/"
-languageCode = "zh-CN"
+locale = "zh-CN"
 title = "wudanyang"
 description = "Personal notes on engineering and everyday life"
 disableKinds = ["section"]  # 站内无文章页，/posts/ section 列表页无意义
