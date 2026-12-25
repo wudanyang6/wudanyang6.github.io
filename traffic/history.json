@@ -569,30 +569,57 @@
       "date": "2026-12-21",
       "views": 0,
       "uniques": 0
+    },
+    {
+      "date": "2026-12-22",
+      "views": 9,
+      "uniques": 3
+    },
+    {
+      "date": "2026-12-23",
+      "views": 2,
+      "uniques": 2
+    },
+    {
+      "date": "2026-12-24",
+      "views": 1,
+      "uniques": 1
     }
   ],
   "paths": [
     {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/3",
+      "title": "/issues/3",
+      "count": 5,
+      "uniques": 5
+    },
+    {
       "path": "/wudanyang6/wudanyang6.github.io",
       "title": "Overview",
-      "count": 6,
-      "uniques": 2
+      "count": 4,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues",
+      "title": "/issues",
+      "count": 4,
+      "uniques": 1
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/26",
       "title": "/issues/26",
-      "count": 2,
-      "uniques": 2
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/3",
-      "title": "/issues/3",
-      "count": 2,
+      "count": 3,
       "uniques": 2
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/commits/main",
       "title": "/commits/main",
+      "count": 2,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
+      "title": "/issues/new",
       "count": 2,
       "uniques": 1
     },
@@ -609,26 +636,14 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues",
-      "title": "/issues",
-      "count": 1,
-      "uniques": 1
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io/issues/17",
       "title": "/issues/17",
       "count": 1,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/39",
-      "title": "/issues/39",
-      "count": 1,
-      "uniques": 1
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/64",
-      "title": "/issues/64",
+      "path": "/wudanyang6/wudanyang6.github.io/issues/18",
+      "title": "/issues/18",
       "count": 1,
       "uniques": 1
     }
@@ -636,14 +651,14 @@
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 5,
-      "uniques": 3
+      "count": 8,
+      "uniques": 5
     },
     {
-      "referrer": "Bing",
+      "referrer": "wudanyang6.github.io",
       "count": 1,
       "uniques": 1
     }
   ],
-  "updated": "2026-12-22T14:38:42.712012+00:00"
+  "updated": "2026-12-25T16:47:48.840658+00:00"
 }
