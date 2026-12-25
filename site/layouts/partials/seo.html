@@ -8,7 +8,10 @@
 {{- /* 预览页有头图时 og:image / twitter:image 用提取的首图（绝对 URL，社交爬虫不受站内 CSP 限制） */ -}}
 {{- with .Params.cover }}{{ $ogImage = . }}{{ end -}}
 <meta name="description" content="{{ $desc }}" />
-{{- if .Params.externalURL }}
+{{- if eq .Kind "404" }}
+{{- /* 404 页：不收录，也不给 canonical（它会出现在任意错误路径下） */}}
+<meta name="robots" content="noindex" />
+{{- else if .Params.externalURL }}
 <link rel="canonical" href="{{ .Params.externalURL }}" />
 <meta name="robots" content="noindex" />
 {{- else }}

@@ -4,6 +4,7 @@ title = "wudanyang"
 description = "Personal notes on engineering and everyday life"
 disableKinds = ["section"]  # 站内无文章页，/posts/ section 列表页无意义
 enableRobotsTXT = true      # 用 layouts/robots.txt 模板，带上 sitemap 声明
+hasCJKLanguage = true       # 中文正文按字计数：.WordCount / .ReadingTime 才准确
 
 [params]
 description = "Personal notes on engineering and everyday life"
@@ -39,6 +40,7 @@ hardWraps = true  # 与 GitHub issue 渲染一致：段内单换行即换行，�
 # 关掉引号转 HTML 命名实体（&ldquo; 等）：RSS 是 XML，未定义实体会破坏良构
 enabled = false
 
-# 代码高亮配色：默认 monokai 偏棕，与站点藏青底不搭
+# 代码高亮：输出 Chroma 类名而非内联样式，配色由 main.css 的 .chroma 规则 + head-css.html 的
+# --code-* 令牌控制，随明暗主题切换（内联 style 只能固定一套配色）
 [markup.highlight]
-style = "github-dark"
+noClasses = false

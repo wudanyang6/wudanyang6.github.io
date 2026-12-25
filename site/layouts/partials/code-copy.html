@@ -1,0 +1,65 @@
+{{- /* 代码块增强：语言标签 + 一键复制。纯原生 JS、零外部依赖；页面无代码块时直接返回。
+       Hugo 高亮输出为 div.highlight > pre.chroma > code[data-lang]，未高亮的围栏代码只有裸 pre，
+       后者就地包一层 div 作外壳，样式见 main.css 的 .code-block / .code-head */ -}}
+<script>
+(() => {
+  const pres = document.querySelectorAll('.prose pre');
+  if (!pres.length) return;
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    // 非安全上下文回退：临时 textarea + execCommand
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+  };
+
+  pres.forEach(pre => {
+    if (pre.closest('.code-block')) return;
+    let box = pre.parentElement;
+    if (!box.classList.contains('highlight')) {
+      box = document.createElement('div');
+      pre.before(box);
+      box.appendChild(pre);
+    }
+    box.classList.add('code-block');
+
+    const code = pre.querySelector('code');
+    const lang = (code && code.dataset.lang) || 'text';
+
+    const head = document.createElement('div');
+    head.className = 'code-head';
+    const label = document.createElement('span');
+    label.className = 'code-lang';
+    label.textContent = lang;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    btn.textContent = '复制';
+    btn.setAttribute('aria-label', '复制代码');
+    head.append(label, btn);
+    box.prepend(head);
+
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      try {
+        await copyText((code || pre).innerText.replace(/\n$/, ''));
+        btn.textContent = '已复制';
+        btn.classList.add('is-done');
+      } catch (e) {
+        btn.textContent = '复制失败';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('is-done'); }, 1500);
+    });
+  });
+})();
+</script>

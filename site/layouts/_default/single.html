@@ -7,6 +7,8 @@
   <p class="post-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     {{ with .Params.issue }}<span class="issue-badge">issue #{{ . }}</span>{{ end }}
+    {{- /* 字数/阅读时长依赖 hugo.toml 的 hasCJKLanguage，否则中文整段只算一个词 */}}
+    {{ if .WordCount }}<span class="read-time">约 {{ .ReadingTime }} 分钟 · {{ .WordCount }} 字</span>{{ end }}
     {{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}
     {{ with .Params.externalURL }}<a class="title-gh" href="{{ . }}" rel="noopener" title="前往 GitHub 评论"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" /><path d="M8 10h8M8 13h5" /></svg>去评论</a>{{ end }}
   </p>
@@ -18,4 +20,31 @@
   <p class="preview-note">正文来自 GitHub issue，评论请前往原文。</p>
   <p><a class="btn" href="{{ .Params.externalURL }}" rel="noopener">前往 GitHub 评论 →</a></p>
 </article>
+{{- /* 上一篇/下一篇：与首页同序（新→旧）。手动求下标，不依赖 .PrevInSection 的方向约定 */}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- $idx := -1 }}
+{{- range $i, $p := $posts }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+{{- if ge $idx 0 }}
+{{- $older := false }}{{ $newer := false }}
+{{- /* 不用 cond：它两个分支都会求值，首尾篇时 index 越界报错 */}}
+{{- if lt (add $idx 1) (len $posts) }}{{ $older = index $posts (add $idx 1) }}{{ end }}
+{{- if gt $idx 0 }}{{ $newer = index $posts (sub $idx 1) }}{{ end }}
+{{- if or $older $newer }}
+<nav class="post-nav" aria-label="上一篇与下一篇">
+  {{- with $older }}
+  <a class="post-nav-item post-nav-prev" href="{{ .RelPermalink }}" rel="prev">
+    <span class="post-nav-label">← 上一篇</span>
+    <span class="post-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="post-nav-item post-nav-next" href="{{ .RelPermalink }}" rel="next">
+    <span class="post-nav-label">下一篇 →</span>
+    <span class="post-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}
+<a class="back-link" href="{{ "/" | relURL }}">cd ~ 返回文章列表</a>
 {{ end }}

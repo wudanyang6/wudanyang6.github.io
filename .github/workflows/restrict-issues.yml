@@ -26,7 +26,7 @@ jobs:
       
       - name: Close issue if not from owner
         if: steps.check-owner.outputs.is_owner == 'false'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |

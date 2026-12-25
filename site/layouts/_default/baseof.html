@@ -12,6 +12,8 @@
 {{- if templates.Exists "partials/verification.html" }}{{ partial "verification.html" . }}{{ end }}
 {{ partial "head-css.html" . }}
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}" />
+{{- /* RSS 自动发现：阅读器/浏览器插件据此识别订阅源 */}}
+{{ with .Site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}" />{{ end }}
 {{ block "extra_head" . }}{{ end }}
 </head>
 <body>
@@ -20,12 +22,18 @@
   <div class="wrap header-inner">
     <a class="brand" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
     <nav class="site-nav" aria-label="站点导航">
-      <a href="{{ "about/" | relURL }}">关于</a>
-      <a href="{{ "tags/" | relURL }}">标签</a>
-      <a href="{{ "archive/" | relURL }}">归档</a>
-      <a href="{{ "search/" | relURL }}">搜索</a>
-      <a href="{{ "feed.xml" | relURL }}">RSS</a>
-      <a href="{{ "traffic.html" | relURL }}">访问统计</a>
+      {{- /* 当前页高亮：精确匹配，或子路径前缀匹配（/tags/xxx/ 归到“标签”） */}}
+      {{- $nav := slice
+          (dict "href" ("about/" | relURL) "label" "关于")
+          (dict "href" ("tags/" | relURL) "label" "标签")
+          (dict "href" ("archive/" | relURL) "label" "归档")
+          (dict "href" ("search/" | relURL) "label" "搜索")
+          (dict "href" ("feed.xml" | relURL) "label" "RSS")
+          (dict "href" ("traffic.html" | relURL) "label" "访问统计") }}
+      {{- range $nav }}
+      {{- $active := or (eq $.RelPermalink .href) (and (strings.HasSuffix .href "/") (strings.HasPrefix $.RelPermalink .href)) }}
+      <a href="{{ .href }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a>
+      {{- end }}
     </nav>
     {{ partial "random-button.html" . }}
     {{ partial "theme-toggle.html" . }}
@@ -37,6 +45,7 @@
 <footer class="site-footer">
   <div class="wrap">由 <a href="https://github.com/{{ .Site.Params.repo }}">issues</a> 自动生成，正文与评论均在 GitHub</div>
 </footer>
+{{ partial "code-copy.html" . }}
 {{ block "scripts" . }}{{ end }}
 </body>
 </html>

@@ -5,16 +5,16 @@
     <button id="random-close" class="random-close" type="button" aria-label="关闭"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     <p class="random-head"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M16 4h4v4M4 20 20 4M16 20h4v-4M14 14l6 6M4 4l5 5" /></svg>手气不错，是这篇：</p>
     <div id="random-body" class="random-body">
-      <a id="random-title-link" class="random-title" href="#" rel="noopener"></a>
+      <a id="random-title-link" class="random-title" href="#"></a>
       <p id="random-meta" class="post-meta"></p>
       <p id="random-summary" class="random-summary"></p>
     </div>
     <div class="random-actions">
       <button id="random-cancel" class="btn-ghost" type="button"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6" /><path d="M19.5 10A8 8 0 0 0 5.7 6.8L4 8.5M4.5 14a8 8 0 0 0 13.8 3.2L20 15.5" /></svg>换一篇</button>
-      <button id="random-go" class="btn" type="button">前往 GitHub 阅读 →</button>
+      <button id="random-go" class="btn" type="button">阅读全文 →</button>
     </div>
   </div>
-  <button id="random-overlay" class="random-overlay" type="button" aria-label="关闭"></button>
+  <button id="random-overlay" class="random-overlay" type="button" aria-label="关闭" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 (() => {
@@ -31,12 +31,19 @@
   const closeBtn = document.getElementById('random-close');
   let posts = null;   // 索引只拉一次，换一篇不再请求
   let current = null;
+  let opener = null;  // 打开弹层前的焦点元素，关闭时归还
 
   // 弹层必须搬到 body 下：留在 header 里会被其 backdrop-filter
   // 劫持 fixed 定位基准（遮罩只剩 header 一条高度）
   document.body.appendChild(dialog);
 
-  const close = () => { dialog.hidden = true; current = null; document.body.style.overflow = ''; };
+  const close = () => {
+    dialog.hidden = true;
+    current = null;
+    document.body.style.overflow = '';
+    (opener || btn).focus();   // 焦点回到触发按钮，键盘用户不会迷失在页面顶部
+    opener = null;
+  };
 
   // 换一篇时重播入场动画：先摘类、强制 reflow、再挂类
   const rerollAnim = () => {
@@ -53,6 +60,7 @@
       }
       if (!posts.length) return;
       const reopening = !dialog.hidden;
+      if (!reopening) opener = document.activeElement;
       current = posts[Math.floor(Math.random() * posts.length)];
       link.textContent = current.title || '(无标题)';
       link.href = current.url || '#';

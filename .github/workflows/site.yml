@@ -32,10 +32,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Fetch traffic data
         # 失败不阻塞建站（traffic 页显示旧数据），但 continue-on-error + error annotation
@@ -57,7 +57,8 @@ jobs:
           GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN || secrets.GITHUB_TOKEN }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: |
-          pip3 install pyyaml
+          # runner 镜像通常自带 PyYAML，缺了才装，省掉每次的 pip 解析
+          python3 -c 'import yaml' 2>/dev/null || pip3 install pyyaml
           python3 .github/scripts/generate_content.py
 
       - name: Build with Hugo
@@ -97,7 +98,7 @@ jobs:
             push_traffic
           }
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/public
 
@@ -109,4 +110,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="card error-card">
+  <p class="error-code">ERR <span>404</span></p>
+  <h1 class="error-title">页面不存在</h1>
+  <pre class="error-term" aria-label="终端输出"><span class="error-prompt">$</span> cd <span id="err-path">/</span>
+<span class="error-msg">cd: no such file or directory</span></pre>
+  <p class="error-hint">文章可能已下线（对应 issue 已关闭），或者链接有误。</p>
+  <p class="error-actions">
+    <a class="btn" href="{{ "/" | relURL }}">返回首页</a>
+    <a class="btn-ghost" href="{{ "archive/" | relURL }}">归档</a>
+    <a class="btn-ghost" href="{{ "search/" | relURL }}">搜索</a>
+  </p>
+</article>
+<script>
+(() => {
+  const el = document.getElementById('err-path');
+  if (el) el.textContent = decodeURIComponent(location.pathname);
+})();
+</script>
+{{ end }}
