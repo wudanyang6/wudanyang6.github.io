@@ -584,20 +584,19 @@
       "date": "2026-12-24",
       "views": 1,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-25",
+      "views": 6,
+      "uniques": 3
     }
   ],
   "paths": [
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/3",
       "title": "/issues/3",
-      "count": 5,
-      "uniques": 5
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io",
-      "title": "Overview",
-      "count": 4,
-      "uniques": 1
+      "count": 6,
+      "uniques": 6
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
@@ -612,15 +611,33 @@
       "uniques": 2
     },
     {
+      "path": "/wudanyang6/wudanyang6.github.io",
+      "title": "Overview",
+      "count": 3,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/issues/69",
+      "title": "/issues/69",
+      "count": 2,
+      "uniques": 2
+    },
+    {
       "path": "/wudanyang6/wudanyang6.github.io/commits/main",
       "title": "/commits/main",
       "count": 2,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/new",
-      "title": "/issues/new",
-      "count": 2,
+      "path": "/wudanyang6/wudanyang6.github.io/actions/runs/51815928652",
+      "title": "/actions/runs/51815928652",
+      "count": 1,
+      "uniques": 1
+    },
+    {
+      "path": "/wudanyang6/wudanyang6.github.io/actions/runs/51815928652/job/160191489797",
+      "title": "/actions/runs/51815928652/job/160191489797",
+      "count": 1,
       "uniques": 1
     },
     {
@@ -634,25 +651,13 @@
       "title": "/graphs/traffic",
       "count": 1,
       "uniques": 1
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/17",
-      "title": "/issues/17",
-      "count": 1,
-      "uniques": 1
-    },
-    {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/18",
-      "title": "/issues/18",
-      "count": 1,
-      "uniques": 1
     }
   ],
   "referrers": [
     {
       "referrer": "github.com",
       "count": 8,
-      "uniques": 5
+      "uniques": 6
     },
     {
       "referrer": "wudanyang6.github.io",
@@ -660,5 +665,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-12-26T08:46:30.139767+00:00"
+  "updated": "2026-12-26T16:05:33.879141+00:00"
 }
