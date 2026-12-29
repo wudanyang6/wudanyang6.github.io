@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{- $items := .Params.projects | default (slice) -}}
+<header class="projects-head">
+  <div class="projects-head-text">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="projects-sub">{{ . }}</p>
+    {{- end }}
+  </div>
+  <span class="projects-count">{{ len $items }} 个项目</span>
+</header>
+
+{{- if $items }}
+<div class="projects-grid">
+  {{- range $i, $p := $items }}
+    {{- $isExt := or (strings.HasPrefix $p.url "http://") (strings.HasPrefix $p.url "https://") -}}
+    {{- $href := $p.url -}}
+    {{- if not $isExt }}{{ $href = $p.url | relURL }}{{ end -}}
+    {{- $displayURL := $href | strings.TrimPrefix "https://" | strings.TrimPrefix "http://" -}}
+    {{- $hostType := "" -}}
+    {{- with $p.host -}}
+      {{- $hostType = . -}}
+    {{- else -}}
+      {{- if not $isExt -}}
+        {{- $hostType = "local" -}}
+      {{- else if strings.Contains $p.url "wudanyang6.github.io" -}}
+        {{- $hostType = "pages" -}}
+      {{- else -}}
+        {{- $hostType = "external" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $hostLabel := $hostType -}}
+    {{- if eq $hostType "local" -}}
+      {{- $hostLabel = "站内托管" -}}
+    {{- else if eq $hostType "pages" -}}
+      {{- $hostLabel = "GitHub Pages" -}}
+    {{- else if eq $hostType "external" -}}
+      {{- $hostLabel = "外链" -}}
+    {{- end -}}
+  <article class="card project-card" style="--d: {{ mul (cond (lt $i 8) $i 8) 45 }}ms">
+    <div class="project-head">
+      <h2 class="project-title"><a href="{{ $href }}" target="_blank" rel="noopener">{{ $p.name }}</a></h2>
+      <span class="project-host{{ if eq $hostType "local" }} is-local{{ end }}">{{ $hostLabel }}</span>
+    </div>
+    <p class="project-url">{{ $displayURL }}{{ with $p.date }} · {{ . }}{{ end }}</p>
+    {{- with $p.desc }}
+    <p class="project-desc">{{ . }}</p>
+    {{- end }}
+    <div class="project-foot">
+      {{- with $p.tags }}
+      <div class="project-tags">
+        {{- range . }}<span class="project-tag">{{ . }}</span>{{ end -}}
+      </div>
+      {{- end }}
+      <div class="project-actions">
+        {{- with $p.repo }}
+        <a class="project-link" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ $p.name }} 源码"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></svg>源码</a>
+        {{- end }}
+        <a class="project-link project-link-open" href="{{ $href }}" target="_blank" rel="noopener" aria-label="打开 {{ $p.name }}">访问<svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+      </div>
+    </div>
+  </article>
+  {{- end }}
+</div>
+{{- else }}
+<p class="empty">（还没有添加项目）</p>
+{{- end }}
+
+{{- with .Content }}
+<div class="card prose projects-body">{{ . }}</div>
+{{- end }}
+{{ end }}

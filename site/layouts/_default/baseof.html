@@ -25,6 +25,7 @@
       {{- /* 当前页高亮：精确匹配，或子路径前缀匹配（/tags/xxx/ 归到“标签”） */}}
       {{- $nav := slice
           (dict "href" ("about/" | relURL) "label" "关于")
+          (dict "href" ("projects/" | relURL) "label" "项目")
           (dict "href" ("tags/" | relURL) "label" "标签")
           (dict "href" ("archive/" | relURL) "label" "归档")
           (dict "href" ("search/" | relURL) "label" "搜索")

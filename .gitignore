@@ -5,6 +5,7 @@ site/content/*
 !site/content/about.md
 !site/content/search.md
 !site/content/archive.md
+!site/content/projects.md
 site/public/
 site/resources/
 site/data/

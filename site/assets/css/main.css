@@ -3,7 +3,7 @@
    设计令牌与基础壳在 head-css.html 内联层定义（首屏即刻正确配色），
    这里只引用令牌，不重复定义值：改配色只改 head-css.html 一处。
    节序：重置 → 布局壳 → header/footer → hero/统计 → 卡片列表 → 分页 → tag →
-        表格 → 图表 → 来源条 → prose → 预览卡片 → 搜索 → 归档 → 随机按钮 → 动效 → 响应式
+        表格 → 图表 → 来源条 → prose → 预览卡片 → 搜索 → 归档 → 项目 → 随机按钮 → 动效 → 响应式
    ========================================================================== */
 
 /* ---- 重置 ---- */
@@ -137,6 +137,7 @@ main.wrap {
   color: var(--muted);
   font-family: var(--mono);
   font-size: .82rem;
+  white-space: nowrap;
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
@@ -1594,6 +1595,208 @@ mark {
   margin: 0 .3rem;
 }
 
+/* ---- 项目页 ---- */
+
+.projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--border-strong);
+  animation: rise .4s var(--ease) both;
+}
+
+.projects-head-text {
+  min-width: 0;
+}
+
+.projects-sub {
+  margin: .2rem 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .86rem;
+}
+
+.projects-sub::before {
+  content: "// ";
+  color: var(--faint);
+}
+
+.projects-count {
+  padding: .22rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: .78rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.3rem;
+  animation: rise .4s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.project-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
+}
+
+.project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+}
+
+.project-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -.005em;
+}
+
+.project-title a {
+  color: var(--text);
+  transition: color var(--dur) var(--ease);
+}
+
+.project-title a:hover {
+  color: var(--accent);
+}
+
+.project-host {
+  flex-shrink: 0;
+  padding: .12rem .5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.project-host.is-local {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.project-url {
+  margin: .3rem 0 0;
+  overflow: hidden;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: .76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-desc {
+  margin: .65rem 0 .95rem;
+  color: var(--muted);
+  font-size: .91rem;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+.project-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .75rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--border);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  min-width: 0;
+}
+
+.project-tag {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .76rem;
+}
+
+.project-tag::before {
+  content: "#";
+  margin-right: .1em;
+  color: var(--accent);
+  opacity: .75;
+}
+
+.project-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-left: auto;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
+}
+
+.project-link:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.project-link-open {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.project-link-open:hover {
+  border-color: var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.projects-body {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+}
+
 /* ---- 随机文章按钮（header 内，与主题切换并排） ---- */
 
 .ico {
@@ -1696,16 +1899,16 @@ mark {
 
 /* ---- 响应式 ---- */
 
-@media (max-width: 520px) {
-  .wrap {
-    padding-inline: 1rem;
-  }
-
-  /* 导航换行占满第二行：320px 下不横向溢出 */
+/* 新增「项目」后导航共 7 项，约 700px 以下提前折成两行，避免挤压标题或按钮 */
+@media (max-width: 700px) {
   .site-header .wrap {
     flex-wrap: wrap;
     row-gap: .3rem;
     padding-block: .5rem;
+  }
+
+  .brand {
+    margin-right: auto;
   }
 
   .site-nav {
@@ -1717,10 +1920,21 @@ mark {
     flex-wrap: wrap;
     gap: .1rem .45rem;
   }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    padding-inline: 1rem;
+  }
 
   .site-nav a {
     padding: .3rem .45rem;
-    white-space: nowrap;
   }
 
   .hero {
@@ -1742,6 +1956,10 @@ mark {
   }
 
   .post-card {
+    padding: 1rem 1.05rem;
+  }
+
+  .project-card {
     padding: 1rem 1.05rem;
   }
 
