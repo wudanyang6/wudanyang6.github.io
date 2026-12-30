@@ -111,13 +111,7 @@ main.wrap {
 .brand::before {
   content: "> ";
   color: var(--accent);
-}
-
-.brand::after {
-  content: "_";
-  color: var(--accent);
-  margin-left: 1px;
-  animation: blink 1.1s step-end infinite;
+  opacity: .75;
 }
 
 .brand:hover {
@@ -175,9 +169,107 @@ main.wrap {
   background: var(--accent-soft);
 }
 
+.theme-picker {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.theme-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--bg) 50%, var(--accent) 50%);
+}
+
+.theme-swatch-trigger {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + .45rem);
+  right: 0;
+  z-index: 60;
+  min-width: 9.75rem;
+  padding: .35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-hover);
+  animation: rise .16s var(--ease) both;
+}
+
+.theme-menu[hidden] {
+  display: none;
+}
+
+.theme-opt {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: .85rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.theme-opt:hover,
+.theme-opt:focus-visible {
+  color: var(--text);
+  background: var(--surface-2);
+  outline: none;
+}
+
+.theme-opt[aria-checked="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.theme-opt-label {
+  flex: 1;
+}
+
+.theme-swatch-auto {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.theme-opt[aria-checked="true"] .theme-swatch-auto {
+  color: var(--accent);
+}
+
+.theme-check {
+  opacity: 0;
+  color: var(--accent);
+}
+
+.theme-opt[aria-checked="true"] .theme-check {
+  opacity: 1;
+}
+
+.theme-sep {
+  height: 1px;
+  margin: .3rem .25rem;
+  background: var(--border);
+}
+
 .site-footer {
   margin-top: 1.5rem;
-  border-top: 1px dashed var(--border-strong);
+  border-top: 1px solid var(--border);
 }
 
 .site-footer .wrap {
@@ -212,7 +304,7 @@ main.wrap {
   gap: 1rem 1.5rem;
   padding: .25rem 0 1.6rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px dashed var(--border-strong);
+  border-bottom: 1px solid var(--border);
   animation: rise .4s var(--ease) both;
 }
 
@@ -308,10 +400,10 @@ main.wrap {
   animation-delay: var(--d, 0ms);
 }
 
-/* 悬停激活左侧蓝线导轨 + 提亮边框，类似 IDE 面板焦点 */
+/* 悬停轻微提亮边框与阴影，保持通透清爽 */
 .post-card:hover {
   border-color: var(--accent-line);
-  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
+  box-shadow: var(--shadow-hover);
 }
 
 /* 卡片主体：文字在左、头图缩略图在右 */
@@ -724,7 +816,7 @@ a.tag:hover {
 
 .tile:hover {
   border-color: var(--accent-line);
-  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
+  box-shadow: var(--shadow-hover);
 }
 
 .tile .stat-num {
@@ -742,7 +834,7 @@ a.tag:hover {
 .prose h2 {
   margin: 2rem 0 .8rem;
   padding-bottom: .35rem;
-  border-bottom: 1px dashed var(--border-strong);
+  border-bottom: 1px solid var(--border);
   font-size: 1.22rem;
 }
 
@@ -803,7 +895,7 @@ a.tag:hover {
 .prose pre {
   padding: .95rem 1.1rem;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-line);
   border-radius: var(--radius-s);
   background: var(--code-bg);
   color: var(--code-text);
@@ -825,7 +917,7 @@ a.tag:hover {
 .prose .code-block {
   margin: 1.1rem 0;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-line);
   border-radius: var(--radius-s);
   background: var(--code-bg);
   overflow: hidden;
@@ -844,7 +936,7 @@ a.tag:hover {
   justify-content: space-between;
   gap: .75rem;
   padding: .3rem .5rem .3rem .9rem;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
   font-family: var(--mono);
   font-size: .74rem;
   line-height: 1.5;
@@ -919,7 +1011,7 @@ a.tag:hover {
 .prose hr {
   margin: 2rem 0;
   border: 0;
-  border-top: 1px dashed var(--border-strong);
+  border-top: 1px solid var(--border);
 }
 
 .prose img {
@@ -972,7 +1064,7 @@ a.tag:hover {
 .preview-card > .post-meta {
   margin-bottom: 0;
   padding-bottom: 1rem;
-  border-bottom: 1px dashed var(--border-strong);
+  border-bottom: 1px solid var(--border);
 }
 
 /* 元信息行尾的 GitHub 评论入口：推到行尾的终端风小按钮，不挤占标题 */
@@ -1089,17 +1181,13 @@ a.tag:hover {
 
 .post-nav-item:hover {
   border-color: var(--accent-line);
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: var(--shadow-hover);
 }
 
-/* 下一篇靠右对齐，悬停强调条也换到右侧 */
+/* 下一篇靠右对齐 */
 .post-nav-next {
   grid-column: 2;
   text-align: right;
-}
-
-.post-nav-next:hover {
-  box-shadow: inset -3px 0 0 var(--accent);
 }
 
 .post-nav-label {
@@ -1168,7 +1256,7 @@ a.tag:hover {
   margin: 0;
   padding: .9rem 1.1rem;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-line);
   border-radius: var(--radius-s);
   background: var(--code-bg);
   color: var(--code-text);
@@ -1442,7 +1530,7 @@ a.tag:hover {
 
 .search-item:hover {
   border-color: var(--accent-line);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--surface);
 }
 
 /* 条目主体：文字在左、缩略图在右（与首页卡片同一套 post-thumb） */
@@ -1550,7 +1638,7 @@ mark {
   align-items: baseline;
   gap: .1rem .7rem;
   padding: .48rem 0;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .archive-item:last-child {
@@ -1605,7 +1693,7 @@ mark {
   gap: .75rem 1.25rem;
   padding-bottom: 1.15rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1px dashed var(--border-strong);
+  border-bottom: 1px solid var(--border);
   animation: rise .4s var(--ease) both;
 }
 
@@ -1653,7 +1741,7 @@ mark {
 
 .project-card:hover {
   border-color: var(--accent-line);
-  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-hover);
+  box-shadow: var(--shadow-hover);
 }
 
 .project-head {
@@ -1726,7 +1814,7 @@ mark {
   gap: .45rem .75rem;
   margin-top: auto;
   padding-top: .75rem;
-  border-top: 1px dashed var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .project-tags {
@@ -1811,21 +1899,24 @@ mark {
   gap: .38rem;
   height: 2rem;
   padding: 0 .68rem;
-  /* header 里实心按钮太重：两种主题都用淡蓝底 + 强调色文字 */
-  border: 1px solid var(--accent-line);
+  /* header 里保持克制：平时用中性浅框，悬停时才透出主题强调色 */
+  border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: .8rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
 }
 
 .btn-random:hover {
-  border-color: var(--accent);
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 /* ---- 动效 ---- */
@@ -1882,10 +1973,6 @@ mark {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
-  }
-
-  .brand::after {
-    animation: none;
   }
 
   .post-card:hover,

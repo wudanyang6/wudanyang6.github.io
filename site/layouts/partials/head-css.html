@@ -1,127 +1,165 @@
-{{- /* critical 层：设计令牌 + 基础壳。内联保证首屏即刻正确配色；main.css 404 时页面也不裸奔。
-       浅色值在「显式切换」与「无 JS 跟随系统」两处各写一份，改动时必须同步。 */ -}}
+{{- /* critical 层：多套主题设计令牌 + 基础壳。内联保证首屏即刻正确配色；main.css 404 时页面也不裸奔。
+       颜色令牌挂在 [data-theme="..."] 上（不限 :root），下拉菜单里的色块可以直接复用同一套变量；
+       color-scheme 只挂在 :root 上，避免色块 span 受影响。 */ -}}
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #070d19;
-  --bg-glow: rgba(56, 189, 248, .09);
-  --bg-dot: rgba(96, 165, 250, .14);
-  --surface: #0c1526;
-  --surface-2: #111f38;
-  --surface-solid: #0c1526;
-  --header-bg: rgba(7, 13, 25, .88);
-  --overlay: rgba(3, 7, 18, .72);
-  --border: rgba(56, 189, 248, .18);
-  --border-strong: rgba(56, 189, 248, .34);
-  --text: #e6f1ff;
-  --muted: #8ba3c7;
-  --faint: #5c759b;
-  --accent: #38bdf8;
-  --accent-2: #2563eb;
-  --btn-bg: #38bdf8;
-  --btn-bg-hover: #7dd3fc;
-  --btn-fg: #04101f;
-  --ring: rgba(56, 189, 248, .55);
-  --accent-soft: rgba(56, 189, 248, .10);
-  --accent-line: rgba(56, 189, 248, .44);
-  /* 代码高亮（Chroma 类名模式）：配色随主题切换 */
-  --code-bg: #0a1324;
-  --code-text: #d6e4f7;
-  --code-kw: #7aa2ff;
-  --code-fn: #38bdf8;
-  --code-str: #5eead4;
-  --code-num: #f0b45a;
-  --code-com: #5c759b;
-  --code-type: #93c5fd;
-  --code-op: #8ba3c7;
-  --code-del: #f87171;
-  --code-ins: #4ade80;
-  --radius: 6px;
-  --radius-s: 4px;
-  --shadow: 0 1px 0 rgba(56, 189, 248, .06), 0 8px 24px -16px rgba(2, 6, 23, .85);
-  --shadow-hover: 0 10px 28px -14px rgba(2, 6, 23, .92);
+  color-scheme: light;
+  --radius: 10px;
+  --radius-s: 6px;
   --ease: cubic-bezier(.2, .7, .3, 1);
   --dur: .18s;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --maxw: 840px;
 }
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f2f6fc;
-  --bg-glow: rgba(0, 102, 204, .07);
-  --bg-dot: rgba(0, 102, 204, .12);
+:root[data-theme="slate"] {
+  color-scheme: dark;
+}
+/* 清风浅蓝（默认，清爽留白 + 天青蓝） */
+:root,
+[data-theme="breeze"] {
+  --bg: #f7f9fc;
+  --bg-glow: rgba(14, 165, 233, .08);
   --surface: #ffffff;
-  --surface-2: #eaf1fb;
+  --surface-2: #f1f5f9;
   --surface-solid: #ffffff;
-  --header-bg: rgba(242, 246, 252, .90);
-  --overlay: rgba(7, 13, 25, .42);
-  --border: #cfdced;
-  --border-strong: #93b4dc;
-  --text: #0a1628;
-  --muted: #3b5274;
-  --faint: #5f789c;
-  --accent: #0066cc;
-  --accent-2: #0284c7;
-  --btn-bg: #0066cc;
-  --btn-bg-hover: #0052a3;
+  --header-bg: rgba(255, 255, 255, .86);
+  --overlay: rgba(15, 23, 42, .32);
+  --border: #e5eaf0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --accent: #0284c7;
+  --accent-2: #38bdf8;
+  --btn-bg: #0284c7;
+  --btn-bg-hover: #0369a1;
   --btn-fg: #ffffff;
-  --ring: rgba(0, 102, 204, .40);
-  --accent-soft: rgba(0, 102, 204, .08);
-  --accent-line: rgba(0, 102, 204, .38);
-  --code-bg: #eef4fc;
-  --code-text: #0a1628;
-  --code-kw: #0b57d0;
-  --code-fn: #0369a1;
+  --ring: rgba(2, 132, 199, .35);
+  --accent-soft: rgba(2, 132, 199, .08);
+  --accent-line: rgba(2, 132, 199, .28);
+  /* 代码高亮（Chroma 类名模式）：配色随主题切换 */
+  --code-bg: #f4f7fb;
+  --code-text: #1e293b;
+  --code-kw: #0369a1;
+  --code-fn: #0284c7;
   --code-str: #0f766e;
   --code-num: #b45309;
-  --code-com: #6b7f9e;
+  --code-com: #64748b;
   --code-type: #1d4ed8;
-  --code-op: #3b5274;
+  --code-op: #475569;
+  --code-del: #be123c;
+  --code-ins: #15803d;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 1px rgba(15, 23, 42, .02);
+  --shadow-hover: 0 10px 26px -14px rgba(15, 23, 42, .14), 0 2px 6px -2px rgba(15, 23, 42, .05);
+}
+/* 暖纸护眼（温润米白 + 焦糖琥珀） */
+[data-theme="paper"] {
+  --bg: #f7f3eb;
+  --bg-glow: rgba(180, 83, 9, .06);
+  --surface: #fffdf9;
+  --surface-2: #efe8dc;
+  --surface-solid: #fffdf9;
+  --header-bg: rgba(247, 243, 235, .88);
+  --overlay: rgba(28, 25, 23, .38);
+  --border: #e6dfd2;
+  --border-strong: #cfc4b2;
+  --text: #26211c;
+  --muted: #5c5247;
+  --faint: #7a6f62;
+  --accent: #b45309;
+  --accent-2: #d97706;
+  --btn-bg: #b45309;
+  --btn-bg-hover: #92400e;
+  --btn-fg: #fffdf9;
+  --ring: rgba(180, 83, 9, .34);
+  --accent-soft: rgba(180, 83, 9, .09);
+  --accent-line: rgba(180, 83, 9, .30);
+  --code-bg: #f2ece1;
+  --code-text: #292524;
+  --code-kw: #9a3412;
+  --code-fn: #b45309;
+  --code-str: #3f6212;
+  --code-num: #0f766e;
+  --code-com: #78716c;
+  --code-type: #7c2d12;
+  --code-op: #57534e;
   --code-del: #b91c1c;
   --code-ins: #15803d;
-  --shadow: 0 1px 2px rgba(10, 22, 40, .05);
-  --shadow-hover: 0 10px 24px -14px rgba(0, 102, 204, .18);
+  --shadow: 0 1px 2px rgba(41, 37, 36, .05);
+  --shadow-hover: 0 10px 26px -14px rgba(120, 83, 40, .18), 0 2px 6px -2px rgba(41, 37, 36, .06);
 }
-/* 无 JS 回退：跟随系统浅色。值与上面 [data-theme="light"] 块保持一致 */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #f2f6fc;
-    --bg-glow: rgba(0, 102, 204, .07);
-    --bg-dot: rgba(0, 102, 204, .12);
-    --surface: #ffffff;
-    --surface-2: #eaf1fb;
-    --surface-solid: #ffffff;
-    --header-bg: rgba(242, 246, 252, .90);
-    --overlay: rgba(7, 13, 25, .42);
-    --border: #cfdced;
-    --border-strong: #93b4dc;
-    --text: #0a1628;
-    --muted: #3b5274;
-    --faint: #5f789c;
-    --accent: #0066cc;
-    --accent-2: #0284c7;
-    --btn-bg: #0066cc;
-    --btn-bg-hover: #0052a3;
-    --btn-fg: #ffffff;
-    --ring: rgba(0, 102, 204, .40);
-    --accent-soft: rgba(0, 102, 204, .08);
-    --accent-line: rgba(0, 102, 204, .38);
-    --code-bg: #eef4fc;
-    --code-text: #0a1628;
-    --code-kw: #0b57d0;
-    --code-fn: #0369a1;
-    --code-str: #0f766e;
-    --code-num: #b45309;
-    --code-com: #6b7f9e;
-    --code-type: #1d4ed8;
-    --code-op: #3b5274;
-    --code-del: #b91c1c;
-    --code-ins: #15803d;
-    --shadow: 0 1px 2px rgba(10, 22, 40, .05);
-    --shadow-hover: 0 10px 24px -14px rgba(0, 102, 204, .18);
-  }
+/* 薄荷森语（清新淡绿白底 + 松青） */
+[data-theme="mint"] {
+  --bg: #f3faf7;
+  --bg-glow: rgba(13, 148, 136, .08);
+  --surface: #ffffff;
+  --surface-2: #e7f4ef;
+  --surface-solid: #ffffff;
+  --header-bg: rgba(243, 250, 247, .88);
+  --overlay: rgba(12, 34, 29, .34);
+  --border: #d8ece4;
+  --border-strong: #b2d8ca;
+  --text: #0f2922;
+  --muted: #3b5f55;
+  --faint: #5b7d73;
+  --accent: #0f766e;
+  --accent-2: #14b8a6;
+  --btn-bg: #0f766e;
+  --btn-bg-hover: #115e59;
+  --btn-fg: #ffffff;
+  --ring: rgba(15, 118, 110, .34);
+  --accent-soft: rgba(15, 118, 110, .08);
+  --accent-line: rgba(15, 118, 110, .28);
+  --code-bg: #eef7f3;
+  --code-text: #132f28;
+  --code-kw: #0f766e;
+  --code-fn: #0369a1;
+  --code-str: #15803d;
+  --code-num: #b45309;
+  --code-com: #5b7d73;
+  --code-type: #047857;
+  --code-op: #3b5f55;
+  --code-del: #be123c;
+  --code-ins: #15803d;
+  --shadow: 0 1px 2px rgba(15, 41, 34, .04);
+  --shadow-hover: 0 10px 26px -14px rgba(15, 118, 110, .16), 0 2px 6px -2px rgba(15, 41, 34, .05);
+}
+/* 柔和炭黑（低对比深灰 + 温和蓝） */
+[data-theme="slate"] {
+  --bg: #14171c;
+  --bg-glow: rgba(96, 165, 250, .06);
+  --surface: #1b1f26;
+  --surface-2: #242a34;
+  --surface-solid: #1b1f26;
+  --header-bg: rgba(20, 23, 28, .88);
+  --overlay: rgba(8, 10, 14, .68);
+  --border: #2a303b;
+  --border-strong: #3a4252;
+  --text: #e2e8f0;
+  --muted: #9aa5b5;
+  --faint: #788496;
+  --accent: #60a5fa;
+  --accent-2: #3b82f6;
+  --btn-bg: #60a5fa;
+  --btn-bg-hover: #93c5fd;
+  --btn-fg: #0f172a;
+  --ring: rgba(96, 165, 250, .42);
+  --accent-soft: rgba(96, 165, 250, .12);
+  --accent-line: rgba(96, 165, 250, .34);
+  --code-bg: #171b22;
+  --code-text: #dbe3ee;
+  --code-kw: #7cb3ff;
+  --code-fn: #67c5f0;
+  --code-str: #6ee7b7;
+  --code-num: #f0b86c;
+  --code-com: #788496;
+  --code-type: #93c5fd;
+  --code-op: #9aa5b5;
+  --code-del: #f87171;
+  --code-ins: #4ade80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .28);
+  --shadow-hover: 0 10px 26px -14px rgba(0, 0, 0, .62);
 }
 html {
   background: var(--bg);
@@ -130,11 +168,8 @@ body {
   margin: 0;
   color: var(--text);
   background-color: var(--bg);
-  background-image:
-    radial-gradient(64rem 24rem at 50% -8%, var(--bg-glow), transparent 72%),
-    radial-gradient(var(--bg-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
-  background-repeat: no-repeat, repeat;
+  background-image: radial-gradient(64rem 24rem at 50% -10%, var(--bg-glow), transparent 72%);
+  background-repeat: no-repeat;
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.75;
@@ -146,22 +181,9 @@ body {
   padding: 0 1.25rem;
 }
 /* 无 JS（theme-init 未执行 → 无 data-theme）时隐藏这些依赖 JS 的控件 */
-html:not([data-theme]) .theme-toggle,
+html:not([data-theme]) .theme-picker,
 html:not([data-theme]) .btn-random {
   display: none;
-}
-/* 三态图标：auto 兜底默认（含 data-mode 缺失的情况），其余按 mode 显示 */
-.theme-toggle svg {
-  display: none;
-}
-:root:not([data-mode="light"]):not([data-mode="dark"]) .i-auto {
-  display: block;
-}
-:root[data-mode="light"] .i-sun {
-  display: block;
-}
-:root[data-mode="dark"] .i-moon {
-  display: block;
 }
 </style>
 {{- /* 全量组件样式：minify/fingerprint 均为纯 Go 实现，非 extended Hugo 亦可用 */ -}}

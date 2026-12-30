@@ -42,10 +42,10 @@ hugo --source site --destination public
 - **样式**：组件层在 `site/assets/css/main.css`（Hugo Pipes `resources.Get | minify | fingerprint` 引入，缓存自动失效）；**设计令牌（配色/圆角/字体）在 `partials/head-css.html` 内联层**——改配色只改那里，main.css 只引用不重复定义
 - CI 是**非 extended Hugo**：禁 SCSS / `resources.ToCSS`，只能纯 CSS（`minify`/`fingerprint` 是纯 Go 实现，可用）
 - Hugo 版本在 `site.yml` 钉死 `0.173.1`（用 `latest` 曾因上游移除废弃项导致构建失败）；升级前先本地用新版构建一遍。已按新版迁移：配置用 `locale`（`languageCode` 已移除），模板取摘要用 `.RawSummary`（不再读 `.Params.summary`）
-- 视觉：蓝色极客风——等宽字体做界面元素、4–6px 小圆角、虚线分隔、左侧强调条；图标全部是内联 SVG（`class="ico"`，stroke 线性风），不用 emoji、不引图标字体
+- 视觉：清爽通透风格——默认「清风浅蓝」浅色画布、去点阵背景、细实线分隔、柔和圆角（`10px`/`6px`）；图标全部是内联 SVG（`class="ico"`，stroke 线性风），不用 emoji、不引图标字体
 - **零外部资源**（读者在大陆）：禁 Google Fonts / CDN，字体只用系统栈，CSS 禁外部 `url()`
-- 三态主题：`data-mode`（auto/light/dark，用户的选择）与 `data-theme`（light/dark，实际渲染值）分离；默认 auto 跟随系统、系统切换时实时跟随且不写存储，手动选过才写 localStorage（key `theme-mode`）；深色为 `:root` 默认，浅色 `[data-theme="light"]`；浅色值在 head-css 写了两份（显式切换 + 无 JS 的媒体查询回退），**改动必须同步**；脚本内联在 `partials/theme-init.html`（防 FOUC）与 `theme-toggle.html`
-- 代码高亮：`[markup.highlight] noClasses = false` 输出 Chroma 类名，配色写在 main.css 的 `.chroma .k/.s/...` 规则，颜色只引用 head-css 里的 `--code-*` 令牌（同样三处同步）——别改回内联 `style`，那样只能固定一套配色、浅色主题下不协调。`partials/code-copy.html` 运行时给代码块加外壳（`.code-block`）、语言标签与复制按钮，原生 JS、零依赖
+- 多套主题：`data-mode`（用户选择：`breeze`/`paper`/`mint`/`slate`/`auto`）与 `data-theme`（实际渲染主题：`breeze`/`paper`/`mint`/`slate`）分离；默认 `breeze`（清风浅蓝），选 `auto` 时跟随系统深浅在 `breeze`/`slate` 间实时切换；持久化在 localStorage（key `site-theme`）。所有主题色令牌均写在 `partials/head-css.html` 的 `[data-theme="..."]` 选择器下（下拉菜单色块直接复用同一套变量，`color-scheme` 只挂在 `:root` 上），`main.css` 严禁硬编码颜色；脚本内联在 `partials/theme-init.html`（防 FOUC）与 `partials/theme-toggle.html`（右上角色块下拉菜单）
+- 代码高亮：`[markup.highlight] noClasses = false` 输出 Chroma 类名，配色写在 main.css 的 `.chroma .k/.s/...` 规则，颜色只引用 head-css 里各主题下的 `--code-*` 令牌——别改回内联 `style`，那样只能固定一套配色、无法随主题切换。`partials/code-copy.html` 运行时给代码块加外壳（`.code-block`）、语言标签与复制按钮，原生 JS、零依赖
 - 导航当前项：`baseof.html` 里导航由 slice 生成，精确匹配或子路径前缀匹配时加 `aria-current="page"`（`/tags/xxx/` 归到「标签」）；新增导航项加在那个 slice 里
 - 404：`layouts/404.html`（终端报错风格），`seo.html` 对 404 输出 noindex 且不给 canonical
 - 字数/阅读时长依赖 `hasCJKLanguage = true`，删掉会让中文整段只算一个词
@@ -53,7 +53,7 @@ hugo --source site --destination public
 - 搜索：`layouts/search.html` 原生 JS 客户端过滤（零依赖、无外部请求），数据来自 home 的 `SearchIndex` 输出格式 → `search-index.json`（字段见 `layouts/index.searchindex.json`；`url` 为站内预览页，`gh` 为 GitHub 原文）；支持多词 AND 与 `?q=` 直达
 - 归档：`layouts/archive.html` 用 `GroupByDate "2006-01"` 按月分组（新月份自动成组），行内只显示「日」；**刻意不分页**——归档页的价值就是完整纵览，别按首页的做法给它加分页
 - 项目页：`site/content/projects.md`（frontmatter `projects` 数组）+ `layouts/projects.html`，既支持外链/独立仓库 GitHub Pages，也支持将静态网页直接放入 `site/static/projects/<slug>/` 同域托管（Hugo 原样复制到 `public/projects/<slug>/`，不走博客模板和 CSP）
-- 随机一篇：header 里的按钮（`partials/random-button.html`），点击时才拉 `search-index.json` 随机取一条，「阅读全文」进站内预览页——复用搜索索引，不额外产出数据文件；两种主题都用淡底（`--accent-soft`/`--accent-line`）而非实心渐变（header 里实心太重）
+- 随机一篇：header 里的按钮（`partials/random-button.html`），点击时才拉 `search-index.json` 随机取一条，「阅读全文」进站内预览页——复用搜索索引，不额外产出数据文件；平时用中性浅框，悬停时透出主题强调色
 - RSS 输出 `feed.xml`（保持既有订阅地址，别改 baseName）；`baseof.html` 有 `rel="alternate"` 自动发现。Hugo 对 RSS 模板同样做 html/template 自动转义：`transform.XMLEscape` 之后、含 `+` 的日期格式都必须再 `| safeHTML`，否则正文变成 `&amp;lt;p&amp;gt;`、时区变成 `&#43;0000`
 - goldmark typographer 关闭：RSS 是 XML，引号转 `&ldquo;` 等未定义实体会破坏良构——改 markup 配置前想清楚
 - `unsafe = true`：正文允许内嵌 HTML

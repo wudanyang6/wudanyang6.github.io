@@ -1,51 +1,139 @@
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题" title="主题：跟随系统">
-  <svg class="i-auto" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-    <rect x="4" y="4" width="16" height="16" rx="2" />
-    <path d="M12 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6Z" fill="currentColor" stroke="none" />
-  </svg>
-  <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-  </svg>
-  <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-    <path d="M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.3 6.3 0 0 0 9.7 9.7Z" />
-    <rect x="16" y="4.5" width="2" height="2" fill="currentColor" stroke="none" />
-  </svg>
-</button>
+<div class="theme-picker" id="theme-picker">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="切换主题" title="切换主题">
+    <span class="theme-swatch theme-swatch-trigger" aria-hidden="true"></span>
+  </button>
+  <div id="theme-menu" class="theme-menu" role="menu" aria-label="选择主题" hidden>
+    <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="breeze">
+      <span class="theme-swatch" data-theme="breeze" aria-hidden="true"></span>
+      <span class="theme-opt-label">清风浅蓝</span>
+      <svg class="ico theme-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+    </button>
+    <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="paper">
+      <span class="theme-swatch" data-theme="paper" aria-hidden="true"></span>
+      <span class="theme-opt-label">暖纸护眼</span>
+      <svg class="ico theme-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+    </button>
+    <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="mint">
+      <span class="theme-swatch" data-theme="mint" aria-hidden="true"></span>
+      <span class="theme-opt-label">薄荷森语</span>
+      <svg class="ico theme-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+    </button>
+    <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="slate">
+      <span class="theme-swatch" data-theme="slate" aria-hidden="true"></span>
+      <span class="theme-opt-label">柔和炭黑</span>
+      <svg class="ico theme-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+    </button>
+    <div class="theme-sep" role="separator"></div>
+    <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-set-theme="auto">
+      <svg class="ico theme-swatch-auto" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" /></svg>
+      <span class="theme-opt-label">跟随系统</span>
+      <svg class="ico theme-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+    </button>
+  </div>
+</div>
 <script>
 (() => {
+  const picker = document.getElementById('theme-picker');
   const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
+  const menu = document.getElementById('theme-menu');
+  if (!picker || !btn || !menu) return;
+
+  const opts = Array.from(menu.querySelectorAll('.theme-opt'));
   const root = document.documentElement;
-  const KEY = 'theme-mode';
-  const MODES = ['auto', 'light', 'dark'];
-  const LABELS = { auto: '跟随系统', light: '浅色', dark: '深色' };
-  const mq = matchMedia('(prefers-color-scheme: light)');
+  const KEY = 'site-theme';
+  const COLORS = {
+    breeze: '#f7f9fc',
+    paper: '#f7f3eb',
+    mint: '#f3faf7',
+    slate: '#14171c',
+  };
+  const LABELS = {
+    breeze: '清风浅蓝',
+    paper: '暖纸护眼',
+    mint: '薄荷森语',
+    slate: '柔和炭黑',
+    auto: '跟随系统',
+  };
+  const mq = matchMedia('(prefers-color-scheme: dark)');
   const meta = document.querySelector('meta[name="theme-color"]');
-  const modeOf = () => root.getAttribute('data-mode') || 'auto';
+  const modeOf = () => root.getAttribute('data-mode') || 'breeze';
 
   const paint = mode => {
-    const theme = mode === 'auto' ? (mq.matches ? 'light' : 'dark') : mode;
-    root.setAttribute('data-mode', mode);
+    const safeMode = mode === 'auto' || Object.prototype.hasOwnProperty.call(COLORS, mode) ? mode : 'breeze';
+    const theme = safeMode === 'auto' ? (mq.matches ? 'slate' : 'breeze') : safeMode;
+    root.setAttribute('data-mode', safeMode);
     root.setAttribute('data-theme', theme);
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f2f6fc' : '#070d19');
-    btn.setAttribute('title', '主题：' + LABELS[mode]);
-    btn.setAttribute('aria-label', '主题：' + LABELS[mode] + '，点击切换');
+    if (meta) meta.setAttribute('content', COLORS[theme]);
+    const label = LABELS[safeMode];
+    btn.setAttribute('title', '主题：' + label);
+    btn.setAttribute('aria-label', '主题：' + label + '，点击切换');
+    opts.forEach(opt => {
+      opt.setAttribute('aria-checked', opt.dataset.setTheme === safeMode ? 'true' : 'false');
+    });
+  };
+
+  const openMenu = () => {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const active = opts.find(o => o.getAttribute('aria-checked') === 'true') || opts[0];
+    if (active) active.focus();
+  };
+
+  const closeMenu = (restoreFocus = false) => {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) btn.focus();
   };
 
   paint(modeOf());
 
   btn.addEventListener('click', () => {
-    const next = MODES[(MODES.indexOf(modeOf()) + 1) % MODES.length];
-    try {
-      localStorage.setItem(KEY, next);
-    } catch (e) {
-      /* 存储不可用：本次会话内切换仍然生效 */
-    }
-    paint(next);
+    if (menu.hidden) openMenu();
+    else closeMenu(false);
   });
 
-  // 跟随系统模式下，系统主题切换实时生效
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      const next = opt.dataset.setTheme || 'breeze';
+      try {
+        localStorage.setItem(KEY, next);
+      } catch (e) {
+        /* 存储不可用：本次会话内切换仍然生效 */
+      }
+      paint(next);
+      closeMenu(true);
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!menu.hidden && !picker.contains(e.target)) closeMenu(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    const idx = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      opts[(idx + 1) % opts.length].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      opts[(idx - 1 + opts.length) % opts.length].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      opts[0].focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      opts[opts.length - 1].focus();
+    }
+  });
+
+  // 跟随系统模式下，系统深浅切换实时生效
   mq.addEventListener('change', () => {
     if (modeOf() === 'auto') paint('auto');
   });

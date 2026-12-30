@@ -1,23 +1,30 @@
 {{- /* 首屏防闪烁：必须在 <head> 里同步执行（先于样式表）。
-       三态模型：data-mode 是用户选择（auto/light/dark），data-theme 是实际渲染值。
-       默认 auto：跟随系统，且不写 localStorage。 */ -}}
+       data-mode 是用户选择（breeze/paper/mint/slate/auto），data-theme 是实际渲染主题。
+       默认 breeze（清风浅蓝），新访客直接看到清爽浅色；选 auto 时按系统深浅在 breeze/slate 间切换。 */ -}}
 <script>
 (() => {
   const root = document.documentElement;
-  const KEY = 'theme-mode';
-  let mode = 'auto';
+  const KEY = 'site-theme';
+  const COLORS = {
+    breeze: '#f7f9fc',
+    paper: '#f7f3eb',
+    mint: '#f3faf7',
+    slate: '#14171c',
+  };
+  let mode = 'breeze';
   try {
     const stored = localStorage.getItem(KEY);
-    if (stored === 'light' || stored === 'dark' || stored === 'auto') mode = stored;
+    if (stored === 'auto' || Object.prototype.hasOwnProperty.call(COLORS, stored)) mode = stored;
   } catch (e) {
-    /* 隐私模式 / 禁用存储：忽略，走默认 auto */
+    /* 隐私模式 / 禁用存储：忽略，走默认 breeze */
   }
-  const light = mode === 'light' ||
-    (mode === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  const theme = mode === 'auto'
+    ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'slate' : 'breeze')
+    : mode;
   // 两个属性都必须在 try 之外落上：即使 localStorage 抛错也要正确渲染
   root.setAttribute('data-mode', mode);
-  root.setAttribute('data-theme', light ? 'light' : 'dark');
+  root.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', light ? '#f2f6fc' : '#070d19');
+  if (meta) meta.setAttribute('content', COLORS[theme]);
 })();
 </script>
