@@ -604,6 +604,16 @@
       "date": "2026-12-28",
       "views": 1,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-29",
+      "views": 3,
+      "uniques": 2
+    },
+    {
+      "date": "2026-12-30",
+      "views": 1,
+      "uniques": 1
     }
   ],
   "paths": [
@@ -620,15 +630,9 @@
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io",
-      "title": "Overview",
-      "count": 4,
-      "uniques": 1
-    },
-    {
       "path": "/wudanyang6/wudanyang6.github.io/issues/new",
       "title": "/issues/new",
-      "count": 3,
+      "count": 5,
       "uniques": 1
     },
     {
@@ -650,28 +654,34 @@
       "uniques": 2
     },
     {
+      "path": "/wudanyang6/wudanyang6.github.io",
+      "title": "Overview",
+      "count": 2,
+      "uniques": 1
+    },
+    {
       "path": "/wudanyang6/wudanyang6.github.io/actions/runs/51815928652/job/160191489797",
       "title": "/actions/runs/51815928652/job/160191489797",
       "count": 2,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/commits/main",
-      "title": "/commits/main",
-      "count": 2,
+      "path": "/wudanyang6/wudanyang6.github.io/actions/runs/51815928652",
+      "title": "/actions/runs/51815928652",
+      "count": 1,
       "uniques": 1
     },
     {
-      "path": "/wudanyang6/wudanyang6.github.io/issues/26",
-      "title": "/issues/26",
-      "count": 2,
+      "path": "/wudanyang6/wudanyang6.github.io/issues/15",
+      "title": "/issues/15",
+      "count": 1,
       "uniques": 1
     }
   ],
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 11,
+      "count": 10,
       "uniques": 8
     },
     {
@@ -680,5 +690,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-12-30T09:30:07.311390+00:00"
+  "updated": "2026-12-31T09:34:13.545500+00:00"
 }
