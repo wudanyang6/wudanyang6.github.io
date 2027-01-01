@@ -614,6 +614,11 @@
       "date": "2026-12-30",
       "views": 1,
       "uniques": 1
+    },
+    {
+      "date": "2026-12-31",
+      "views": 1,
+      "uniques": 1
     }
   ],
   "paths": [
@@ -626,8 +631,8 @@
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues",
       "title": "/issues",
-      "count": 6,
-      "uniques": 1
+      "count": 7,
+      "uniques": 2
     },
     {
       "path": "/wudanyang6/wudanyang6.github.io/issues/new",
@@ -681,8 +686,8 @@
   "referrers": [
     {
       "referrer": "github.com",
-      "count": 10,
-      "uniques": 8
+      "count": 11,
+      "uniques": 9
     },
     {
       "referrer": "wudanyang6.github.io",
@@ -690,5 +695,5 @@
       "uniques": 1
     }
   ],
-  "updated": "2026-12-31T09:34:13.545500+00:00"
+  "updated": "2027-01-01T09:54:11.636988+00:00"
 }
